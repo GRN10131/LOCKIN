@@ -1,11 +1,12 @@
-const MEMBERS = ["Grzegorz", "Wojtek", "Sean", "Matthew", "Rupert", "Jake", "Jacob W"];
+
+const MEMBERS = [
+    "Grzegorz", "Wojtek", "Sean", "Matthew",
+    "Rupert", "Jake", "Jacob W"
+];
 
 /*
  * LOCKIN Mathematics library
- * Pearson Edexcel GCSE (9-1) Mathematics, specification 1MA1, Higher tier.
- * The subtopics below are grouped for revision sessions and collectively cover
- * the Higher-tier content statements N1-N16, A1-A25, R1-R16, G1-G25,
- * P1-P9 and S1-S6. A subtopic can cover more than one specification statement.
+ * Pearson Edexcel GCSE Mathematics Higher.
  */
 const LIBRARY = {
     "Number": [
@@ -28,7 +29,6 @@ const LIBRARY = {
         "Rounding, truncation and error intervals",
         "Upper and lower bounds"
     ],
-
     "Algebra": [
         "Algebraic notation and vocabulary",
         "Substitution into expressions and formulae",
@@ -65,7 +65,6 @@ const LIBRARY = {
         "Arithmetic, quadratic and geometric sequences",
         "Finding the nth term of linear and quadratic sequences"
     ],
-
     "Ratio, Proportion and Rates of Change": [
         "Converting units and compound units",
         "Scale factors, scale drawings and maps",
@@ -90,7 +89,6 @@ const LIBRARY = {
         "Growth and decay, including compound interest",
         "Iterative processes in growth and decay"
     ],
-
     "Geometry and Measures": [
         "Geometrical notation, diagrams and symmetry",
         "Constructions: perpendicular and angle bisectors",
@@ -131,7 +129,6 @@ const LIBRARY = {
         "Scalar multiplication of vectors",
         "Vector diagrams, column vectors and geometric proof"
     ],
-
     "Probability": [
         "Recording outcomes and experimental frequencies",
         "Frequency tables and frequency trees",
@@ -145,7 +142,6 @@ const LIBRARY = {
         "Independent and dependent events",
         "Conditional probability"
     ],
-
     "Statistics": [
         "Populations, samples and sampling methods",
         "Limitations and bias in sampling",
@@ -167,9 +163,12 @@ const LIBRARY = {
 };
 
 const $ = id => document.getElementById(id);
+
 const subject = sessionStorage.getItem("lockinSubject") || "";
 const attendees = JSON.parse(sessionStorage.getItem("lockinAttendees") || "[]");
+const organiser = sessionStorage.getItem("lockinOrganiser") || "";
 
+let allAttendees = attendees.slice();
 let current = null;
 let category = null;
 let currentAttendees = [];
@@ -184,25 +183,113 @@ function show(id) {
 
 function renderPeople() {
     $("attendees").innerHTML = "";
+
     attendees.forEach(name => {
         const chip = document.createElement("span");
         chip.className = "chip";
         chip.textContent = name;
         $("attendees").appendChild(chip);
     });
+
+    // Organiser-only controls
+    $("manage-attendance").classList.toggle("hidden", !organiser);
+    $("add-person").classList.toggle("hidden", !organiser);
+}
+
+function renderAttendanceManager() {
+    const list = $("manage-attendance-list");
+    list.innerHTML = "";
+
+    if (!attendees.length) {
+        const message = document.createElement("p");
+        message.textContent = "Nobody is currently marked as attending.";
+        list.appendChild(message);
+        return;
+    }
+
+    attendees.forEach(name => {
+        const row = document.createElement("div");
+        row.className = "manage-attendance-row";
+
+        const label = document.createElement("span");
+        label.textContent = name;
+
+        const button = document.createElement("button");
+        button.className = "leave-button";
+        button.textContent = "Mark as left";
+
+        button.onclick = () => markAsLeft(name);
+
+        row.append(label, button);
+        list.appendChild(row);
+    });
+}
+
+function markAsLeft(name) {
+    const index = attendees.indexOf(name);
+    if (index === -1) return;
+
+    if (!confirm(`Mark ${name} as having left the session?`)) {
+        return;
+    }
+
+    attendees.splice(index, 1);
+
+    // Remove them from the current unfinished rating check-in.
+    currentAttendees = currentAttendees.filter(person => person !== name);
+    delete ratings[name];
+
+    renderPeople();
+    renderAttendanceManager();
+
+    if (!$("ratings").classList.contains("hidden")) {
+        renderRatingsPreservingSelections();
+    }
+}
+
+function renderRatingsPreservingSelections() {
+    const savedRatings = { ...ratings };
+
+    renderRatings();
+
+    Object.entries(savedRatings).forEach(([name, value]) => {
+        if (!currentAttendees.includes(name)) return;
+
+        ratings[name] = value;
+
+        const rows = [...$("rating-list").children];
+        const row = rows.find(
+            item => item.querySelector(".rating-name")?.textContent === name
+        );
+
+        if (row) {
+            [...row.querySelectorAll(".rating-buttons button")]
+                .forEach((button, index) => {
+                    button.classList.toggle(
+                        "selected",
+                        index + 1 === value
+                    );
+                });
+        }
+    });
 }
 
 function renderCategories() {
     $("categories").innerHTML = "";
+
     Object.entries(LIBRARY).forEach(([name, topics]) => {
         const button = document.createElement("button");
         button.className = "category";
+
         const heading = document.createElement("b");
         heading.textContent = name;
+
         const count = document.createElement("span");
         count.textContent = `${topics.length} subtopics`;
+
         button.append(heading, count);
         button.onclick = () => openCategory(name);
+
         $("categories").appendChild(button);
     });
 }
@@ -214,19 +301,24 @@ function openCategory(name) {
 
     LIBRARY[name].forEach(topic => {
         const done = completed.some(item => item.topic === topic);
+
         const button = document.createElement("button");
         button.className = "topic";
         button.disabled = done;
         button.textContent = `${topic} ${done ? "✓ Done" : "Select →"}`;
+
         button.onclick = () => {
             current = topic;
-            // Snapshot the attendees when this subtopic begins. Anyone arriving
-            // later is included from the next subtopic, not this one.
+
+            // Snapshot attendees at the start of this subtopic.
             currentAttendees = attendees.slice();
+
             $("current-topic").textContent = topic;
             $("current-category").textContent = category;
+
             show("work");
         };
+
         $("topic-list").appendChild(button);
     });
 
@@ -252,12 +344,15 @@ function renderRatings() {
             const button = document.createElement("button");
             button.textContent = value;
             button.setAttribute("aria-label", `${name}: confidence ${value}`);
+
             button.onclick = () => {
                 ratings[name] = value;
+
                 [...buttons.children].forEach((item, index) => {
                     item.classList.toggle("selected", index + 1 === value);
                 });
             };
+
             buttons.appendChild(button);
         });
 
@@ -283,8 +378,10 @@ function saveRatings() {
     });
 
     $("done-count").textContent = completed.length;
+
     current = null;
     currentAttendees = [];
+
     show("library");
     renderCategories();
 }
@@ -300,22 +397,39 @@ if (!subject || !attendees.length) {
 }
 
 renderPeople();
-if (subject === "Mathematics") renderCategories();
+
+if (subject === "Mathematics") {
+    renderCategories();
+}
 
 $("back").onclick = () => show("library");
+
 $("complete").onclick = () => {
     renderRatings();
     show("ratings");
 };
+
 $("cancel-rating").onclick = () => show("work");
 $("save-rating").onclick = saveRatings;
 $("change-topic").onclick = () => openCategory(category);
 
+// Open attendance management
+$("manage-attendance").onclick = () => {
+    renderAttendanceManager();
+    $("attendance-error").textContent = "";
+    $("attendance-modal").classList.remove("hidden");
+};
+
+$("close-attendance").onclick = () => {
+    $("attendance-modal").classList.add("hidden");
+};
+
+// Add late arrival
 $("add-person").onclick = () => {
     const select = $("late-person");
     select.innerHTML = "";
 
-    MEMBERS.filter(name => !attendees.includes(name)).forEach(name => {
+    MEMBERS.filter(name => !allAttendees.includes(name)).forEach(name => {
         const option = document.createElement("option");
         option.value = name;
         option.textContent = name;
@@ -334,24 +448,41 @@ $("confirm-arrival").onclick = () => {
     const name = $("late-person").value;
 
     if (!name) {
-        $("arrival-error").textContent = "Everyone is already attending.";
+        $("arrival-error").textContent =
+            "Everyone is already attending.";
         return;
     }
 
     attendees.push(name);
+    allAttendees.push(name);
+
     renderPeople();
     $("arrival-modal").classList.add("hidden");
 };
 
+// End session
 $("end-session").onclick = () => {
-    const values = completed.flatMap(item => Object.values(item.ratings));
+    const values = completed.flatMap(item =>
+        Object.values(item.ratings)
+    );
+
     const average = values.length
-        ? (values.reduce((total, value) => total + value, 0) / values.length).toFixed(1)
+        ? (
+            values.reduce((total, value) => total + value, 0) /
+            values.length
+        ).toFixed(1)
         : "—";
 
-    $("summary-line").textContent = `${subject} · ${attendees.length} attendees`;
+    $("summary-line").textContent =
+        `${subject} · ${allAttendees.length} attendees · Organised by ${organiser}`;
+
     $("summary-content").innerHTML =
-        `<div class="summary-box"><strong>${completed.length}</strong><p>Subtopics completed</p><strong>${average}</strong><p>Average confidence</p></div>` +
+        `<div class="summary-box">
+            <strong>${completed.length}</strong>
+            <p>Subtopics completed</p>
+            <strong>${average}</strong>
+            <p>Average confidence</p>
+        </div>` +
         (completed.length
             ? `<ul>${completed.map(item => `<li>${item.topic}</li>`).join("")}</ul>`
             : "<p>No subtopics completed.</p>") +
@@ -363,5 +494,7 @@ $("end-session").onclick = () => {
 $("finish").onclick = () => {
     sessionStorage.removeItem("lockinAttendees");
     sessionStorage.removeItem("lockinSubject");
+    sessionStorage.removeItem("lockinOrganiser");
+
     location.href = "index.html";
 };
