@@ -1,42 +1,367 @@
-const MEMBERS=["Grzegorz","Wojtek","Sean","Matthew","Rupert","Jake","Jacob W"];
-const LIBRARY={
-"Number":["Prime numbers, factors and multiples","HCF and LCM","Fractions, decimals and percentages","Standard form","Powers and roots","Index laws","Surds","Recurring decimals","Bounds and error intervals"],
-"Algebra":["Simplifying expressions","Expanding and factorising","Solving linear equations","Rearranging formulae","Sequences","Inequalities","Simultaneous equations","Quadratic equations","Algebraic fractions","Functions and iteration"],
-"Ratio and Proportion":["Writing and simplifying ratios","Sharing in a ratio","Direct proportion","Inverse proportion","Best buys and unit pricing","Rates and compound measures","Proportion graphs","Growth and decay"],
-"Geometry and Measures":["Angle facts and parallel lines","Polygons","Perimeter and area","Surface area and volume","Transformations","Constructions and loci","Pythagoras' theorem","Trigonometry","Circle theorems","Vectors","Similarity and congruence"],
-"Statistics":["Averages and range","Sampling","Frequency tables and charts","Scatter graphs and correlation","Histograms","Cumulative frequency","Box plots"],
-"Probability":["Basic probability","Combined events","Tree diagrams","Venn diagrams","Conditional probability"]
+const MEMBERS = ["Grzegorz", "Wojtek", "Sean", "Matthew", "Rupert", "Jake", "Jacob W"];
+
+/*
+ * LOCKIN Mathematics library
+ * Pearson Edexcel GCSE (9-1) Mathematics, specification 1MA1, Higher tier.
+ * The subtopics below are grouped for revision sessions and collectively cover
+ * the Higher-tier content statements N1-N16, A1-A25, R1-R16, G1-G25,
+ * P1-P9 and S1-S6. A subtopic can cover more than one specification statement.
+ */
+const LIBRARY = {
+    "Number": [
+        "Ordering positive and negative numbers",
+        "Four operations and place value",
+        "Order of operations and inverse operations",
+        "Factors, multiples, primes, HCF and LCM",
+        "Prime factorisation",
+        "Systematic listing and the product rule for counting",
+        "Powers, roots and estimating powers and roots",
+        "Integer and fractional indices",
+        "Exact calculations with fractions and multiples of π",
+        "Surds: simplifying and rationalising denominators",
+        "Standard form",
+        "Fractions, decimals and recurring decimals",
+        "Fractions in ratio problems",
+        "Fractions and percentages as operators",
+        "Units and compound measures",
+        "Estimation and checking calculations",
+        "Rounding, truncation and error intervals",
+        "Upper and lower bounds"
+    ],
+
+    "Algebra": [
+        "Algebraic notation and vocabulary",
+        "Substitution into expressions and formulae",
+        "Expressions, equations, formulae and identities",
+        "Collecting like terms and simplifying expressions",
+        "Expanding single and multiple brackets",
+        "Factorising expressions and quadratics",
+        "Algebraic fractions",
+        "Laws of indices in algebra",
+        "Rearranging formulae and changing the subject",
+        "Algebraic identities, arguments and proof",
+        "Functions, inverse functions and composite functions",
+        "Coordinates in all four quadrants",
+        "Straight-line graphs and equations of lines",
+        "Gradients, intercepts and parallel or perpendicular lines",
+        "Quadratic graphs, roots and turning points",
+        "Completing the square to find turning points",
+        "Sketching linear, quadratic, cubic and reciprocal graphs",
+        "Exponential and trigonometric graphs",
+        "Translations and reflections of graphs",
+        "Graphs in real-life and non-standard contexts",
+        "Gradients and areas under graphs",
+        "Equation of a circle and tangents to a circle",
+        "Solving linear equations",
+        "Solving quadratic equations: factorising, completing the square and formula",
+        "Simultaneous equations: linear and linear",
+        "Simultaneous equations: linear and quadratic",
+        "Numerical methods and iteration",
+        "Forming and solving equations from problems",
+        "Linear inequalities in one and two variables",
+        "Quadratic inequalities",
+        "Generating sequences from term-to-term and position-to-term rules",
+        "Special sequences: triangular, square, cube and Fibonacci",
+        "Arithmetic, quadratic and geometric sequences",
+        "Finding the nth term of linear and quadratic sequences"
+    ],
+
+    "Ratio, Proportion and Rates of Change": [
+        "Converting units and compound units",
+        "Scale factors, scale drawings and maps",
+        "Expressing one quantity as a fraction of another",
+        "Writing and simplifying ratios",
+        "Sharing amounts in a ratio",
+        "Ratio in context: mixing, scaling and concentration",
+        "Multiplicative relationships, ratios and fractions",
+        "Proportion as equality of ratios",
+        "Connecting ratios, fractions and linear functions",
+        "Percentages, percentage change and original values",
+        "Simple interest and financial mathematics",
+        "Direct proportion",
+        "Inverse proportion",
+        "Equations for direct and inverse proportion",
+        "Compound measures: speed, density and pressure",
+        "Comparing lengths, areas and volumes using ratios",
+        "Gradient as a rate of change",
+        "Graphs of direct and inverse proportion",
+        "Average and instantaneous rates of change",
+        "Gradients of chords and tangents",
+        "Growth and decay, including compound interest",
+        "Iterative processes in growth and decay"
+    ],
+
+    "Geometry and Measures": [
+        "Geometrical notation, diagrams and symmetry",
+        "Constructions: perpendicular and angle bisectors",
+        "Constructions: perpendicular lines and loci",
+        "Angles at a point, on a line and vertically opposite",
+        "Angles in parallel lines",
+        "Angles in triangles and polygons",
+        "Properties of triangles and quadrilaterals",
+        "Congruence: SSS, SAS, ASA and RHS",
+        "Geometrical reasoning and proof",
+        "Congruent and similar shapes",
+        "Reflections, rotations, translations and enlargements",
+        "Fractional and negative scale factors",
+        "Combined transformations and invariance",
+        "Circle terminology and properties",
+        "Circle theorems: angles, radii, tangents and chords",
+        "Geometrical problems on coordinate axes",
+        "Properties of 3D shapes",
+        "Plans and elevations of 3D shapes",
+        "Units of length, area, volume, mass and capacity",
+        "Measuring lengths and angles",
+        "Bearings, maps and scale drawings",
+        "Area of triangles, parallelograms and trapezia",
+        "Volume of prisms and cylinders",
+        "Perimeter and area of circles and composite shapes",
+        "Surface area and volume of spheres, pyramids and cones",
+        "Surface area and volume of composite solids",
+        "Arc lengths, sector angles and areas of sectors",
+        "Similarity: length, area and volume scale factors",
+        "Pythagoras' theorem",
+        "Trigonometry in right-angled triangles",
+        "Pythagoras and trigonometry in 2D and 3D",
+        "Exact trigonometric values",
+        "Sine rule and cosine rule",
+        "Area of a triangle using ½ab sin C",
+        "Translations as vectors",
+        "Vector notation, addition and subtraction",
+        "Scalar multiplication of vectors",
+        "Vector diagrams, column vectors and geometric proof"
+    ],
+
+    "Probability": [
+        "Recording outcomes and experimental frequencies",
+        "Frequency tables and frequency trees",
+        "Randomness, fairness and equally likely outcomes",
+        "Expected outcomes and relative frequency",
+        "Theoretical probability and the probability scale",
+        "Exhaustive and mutually exclusive events",
+        "Systematic listing, grids and possibility spaces",
+        "Venn diagrams and set notation",
+        "Combined events and tree diagrams",
+        "Independent and dependent events",
+        "Conditional probability"
+    ],
+
+    "Statistics": [
+        "Populations, samples and sampling methods",
+        "Limitations and bias in sampling",
+        "Frequency tables and grouped data",
+        "Bar charts, pie charts and pictograms",
+        "Vertical line charts and time-series graphs",
+        "Histograms with equal class intervals",
+        "Histograms with unequal class intervals",
+        "Cumulative frequency graphs",
+        "Box plots",
+        "Mean, median, mode and modal class",
+        "Range, quartiles and interquartile range",
+        "Comparing distributions and considering outliers",
+        "Describing populations using statistics",
+        "Scatter graphs and bivariate data",
+        "Correlation and the difference between correlation and causation",
+        "Lines of best fit, interpolation and extrapolation"
+    ]
 };
-const $=id=>document.getElementById(id);
-const subject=sessionStorage.getItem("lockinSubject")||"";
-const attendees=JSON.parse(sessionStorage.getItem("lockinAttendees")||"[]");
-let current=null,category=null,completed=[],ratings={};
 
-function show(id){["library","subtopics","work","ratings"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
-function renderPeople(){$("attendees").innerHTML="";attendees.forEach(n=>{const s=document.createElement("span");s.className="chip";s.textContent=n;$("attendees").appendChild(s);});}
-function renderCategories(){
-$("categories").innerHTML="";
-Object.entries(LIBRARY).forEach(([name,topics])=>{const b=document.createElement("button");b.className="category";b.innerHTML=`<b>${name}</b><span>${topics.length} subtopics</span>`;b.onclick=()=>openCategory(name);$("categories").appendChild(b);});
+const $ = id => document.getElementById(id);
+const subject = sessionStorage.getItem("lockinSubject") || "";
+const attendees = JSON.parse(sessionStorage.getItem("lockinAttendees") || "[]");
+
+let current = null;
+let category = null;
+let currentAttendees = [];
+let completed = [];
+let ratings = {};
+
+function show(id) {
+    ["library", "subtopics", "work", "ratings"].forEach(section => {
+        $(section).classList.toggle("hidden", section !== id);
+    });
 }
-function openCategory(name){category=name;$("category-title").textContent=name;$("topic-list").innerHTML="";
-LIBRARY[name].forEach(topic=>{const done=completed.some(x=>x.topic===topic);const b=document.createElement("button");b.className="topic";b.disabled=done;b.innerHTML=`${topic}<span>${done?"✓ Done":"Select →"}</span>`;b.onclick=()=>{current=topic;$("current-topic").textContent=topic;$("current-category").textContent=category;show("work");};$("topic-list").appendChild(b);});show("subtopics");}
-function renderRatings(){ratings={};$("rating-list").innerHTML="";
-attendees.forEach(name=>{const row=document.createElement("div");row.className="rating-row";const person=document.createElement("span");person.className="rating-name";person.textContent=name;const buttons=document.createElement("div");buttons.className="rating-buttons";
-[1,2,3,4,5].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{ratings[name]=n;[...buttons.children].forEach((x,i)=>x.classList.toggle("selected",i+1===n));};buttons.appendChild(b);});row.append(person,buttons);$("rating-list").appendChild(row);});}
-function saveRatings(){const missing=attendees.filter(n=>!ratings[n]);if(missing.length){$("rating-error").textContent="Please enter a rating for "+missing.join(", ")+ ".";return;}
-completed.push({topic:current,category,ratings:{...ratings}});$("done-count").textContent=completed.length;current=null;show("library");renderCategories();}
-$("subject-name").textContent=subject||"No subject selected";
-if(!subject||!attendees.length){$("library").innerHTML="<h2>Session details missing</h2><p>Please return to setup and start again.</p>";}
-else if(subject!=="Mathematics"){$("library").innerHTML=`<h2>${subject} workspace coming next</h2><p>We're building the Mathematics library first. Other subjects will be added afterwards.</p>`;}
-renderPeople();if(subject==="Mathematics")renderCategories();
 
-$("back").onclick=()=>show("library");
-$("complete").onclick=()=>{renderRatings();show("ratings");};
-$("cancel-rating").onclick=()=>show("work");
-$("save-rating").onclick=saveRatings;
-$("change-topic").onclick=()=>openCategory(category);
-$("add-person").onclick=()=>{const select=$("late-person");select.innerHTML="";MEMBERS.filter(n=>!attendees.includes(n)).forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n;select.appendChild(o);});$("arrival-error").textContent="";$("arrival-modal").classList.remove("hidden");};
-$("close-arrival").onclick=()=>$("arrival-modal").classList.add("hidden");
-$("confirm-arrival").onclick=()=>{const n=$("late-person").value;if(!n){$("arrival-error").textContent="Everyone is already attending.";return;}attendees.push(n);renderPeople();$("arrival-modal").classList.add("hidden");};
-$("end-session").onclick=()=>{const values=completed.flatMap(x=>Object.values(x.ratings));const avg=values.length?(values.reduce((a,b)=>a+b,0)/values.length).toFixed(1):"—";$("summary-line").textContent=subject+" · "+attendees.length+" attendees";$("summary-content").innerHTML=`<div class="summary-box"><strong>${completed.length}</strong><p>Subtopics completed</p><strong>${avg}</strong><p>Average confidence</p></div>`+(completed.length?`<ul>${completed.map(x=>`<li>${x.topic}</li>`).join("")}</ul>`:"<p>No subtopics completed.</p>")+'<p>This is a browser preview only. Nothing has been saved to Supabase yet.</p>';$("summary-modal").classList.remove("hidden");};
-$("finish").onclick=()=>{sessionStorage.removeItem("lockinAttendees");sessionStorage.removeItem("lockinSubject");location.href="index.html";};
+function renderPeople() {
+    $("attendees").innerHTML = "";
+    attendees.forEach(name => {
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.textContent = name;
+        $("attendees").appendChild(chip);
+    });
+}
+
+function renderCategories() {
+    $("categories").innerHTML = "";
+    Object.entries(LIBRARY).forEach(([name, topics]) => {
+        const button = document.createElement("button");
+        button.className = "category";
+        const heading = document.createElement("b");
+        heading.textContent = name;
+        const count = document.createElement("span");
+        count.textContent = `${topics.length} subtopics`;
+        button.append(heading, count);
+        button.onclick = () => openCategory(name);
+        $("categories").appendChild(button);
+    });
+}
+
+function openCategory(name) {
+    category = name;
+    $("category-title").textContent = name;
+    $("topic-list").innerHTML = "";
+
+    LIBRARY[name].forEach(topic => {
+        const done = completed.some(item => item.topic === topic);
+        const button = document.createElement("button");
+        button.className = "topic";
+        button.disabled = done;
+        button.textContent = `${topic} ${done ? "✓ Done" : "Select →"}`;
+        button.onclick = () => {
+            current = topic;
+            // Snapshot the attendees when this subtopic begins. Anyone arriving
+            // later is included from the next subtopic, not this one.
+            currentAttendees = attendees.slice();
+            $("current-topic").textContent = topic;
+            $("current-category").textContent = category;
+            show("work");
+        };
+        $("topic-list").appendChild(button);
+    });
+
+    show("subtopics");
+}
+
+function renderRatings() {
+    ratings = {};
+    $("rating-list").innerHTML = "";
+
+    currentAttendees.forEach(name => {
+        const row = document.createElement("div");
+        row.className = "rating-row";
+
+        const person = document.createElement("span");
+        person.className = "rating-name";
+        person.textContent = name;
+
+        const buttons = document.createElement("div");
+        buttons.className = "rating-buttons";
+
+        [1, 2, 3, 4, 5].forEach(value => {
+            const button = document.createElement("button");
+            button.textContent = value;
+            button.setAttribute("aria-label", `${name}: confidence ${value}`);
+            button.onclick = () => {
+                ratings[name] = value;
+                [...buttons.children].forEach((item, index) => {
+                    item.classList.toggle("selected", index + 1 === value);
+                });
+            };
+            buttons.appendChild(button);
+        });
+
+        row.append(person, buttons);
+        $("rating-list").appendChild(row);
+    });
+}
+
+function saveRatings() {
+    const missing = currentAttendees.filter(name => !ratings[name]);
+
+    if (missing.length) {
+        $("rating-error").textContent =
+            `Please enter a rating for ${missing.join(", ")}.`;
+        return;
+    }
+
+    completed.push({
+        topic: current,
+        category,
+        attendees: currentAttendees.slice(),
+        ratings: { ...ratings }
+    });
+
+    $("done-count").textContent = completed.length;
+    current = null;
+    currentAttendees = [];
+    show("library");
+    renderCategories();
+}
+
+$("subject-name").textContent = subject || "No subject selected";
+
+if (!subject || !attendees.length) {
+    $("library").innerHTML =
+        "<h2>Session details missing</h2><p>Please return to setup and start again.</p>";
+} else if (subject !== "Mathematics") {
+    $("library").innerHTML =
+        `<h2>${subject} workspace coming next</h2><p>We're building the Mathematics library first. Other subjects will be added afterwards.</p>`;
+}
+
+renderPeople();
+if (subject === "Mathematics") renderCategories();
+
+$("back").onclick = () => show("library");
+$("complete").onclick = () => {
+    renderRatings();
+    show("ratings");
+};
+$("cancel-rating").onclick = () => show("work");
+$("save-rating").onclick = saveRatings;
+$("change-topic").onclick = () => openCategory(category);
+
+$("add-person").onclick = () => {
+    const select = $("late-person");
+    select.innerHTML = "";
+
+    MEMBERS.filter(name => !attendees.includes(name)).forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+    });
+
+    $("arrival-error").textContent = "";
+    $("arrival-modal").classList.remove("hidden");
+};
+
+$("close-arrival").onclick = () => {
+    $("arrival-modal").classList.add("hidden");
+};
+
+$("confirm-arrival").onclick = () => {
+    const name = $("late-person").value;
+
+    if (!name) {
+        $("arrival-error").textContent = "Everyone is already attending.";
+        return;
+    }
+
+    attendees.push(name);
+    renderPeople();
+    $("arrival-modal").classList.add("hidden");
+};
+
+$("end-session").onclick = () => {
+    const values = completed.flatMap(item => Object.values(item.ratings));
+    const average = values.length
+        ? (values.reduce((total, value) => total + value, 0) / values.length).toFixed(1)
+        : "—";
+
+    $("summary-line").textContent = `${subject} · ${attendees.length} attendees`;
+    $("summary-content").innerHTML =
+        `<div class="summary-box"><strong>${completed.length}</strong><p>Subtopics completed</p><strong>${average}</strong><p>Average confidence</p></div>` +
+        (completed.length
+            ? `<ul>${completed.map(item => `<li>${item.topic}</li>`).join("")}</ul>`
+            : "<p>No subtopics completed.</p>") +
+        "<p>This is a browser preview only. Nothing has been saved to Supabase yet.</p>";
+
+    $("summary-modal").classList.remove("hidden");
+};
+
+$("finish").onclick = () => {
+    sessionStorage.removeItem("lockinAttendees");
+    sessionStorage.removeItem("lockinSubject");
+    location.href = "index.html";
+};
