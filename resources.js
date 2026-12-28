@@ -9,12 +9,13 @@ const MG = (title, url, description) =>
 const CM = (title, url, description) =>
     makeResource("CORBETTMATHS", title, description, url);
 
+
 const MB = topic =>
     makeResource(
         "MR BARTON MATHS",
-        "Ultimate Exam Question Finder",
-        `Choose GCSE and Edexcel Higher, then search for: ${topic}. Find real exam questions, mark schemes and worked solutions.`,
-        "https://mrbartonmaths.com/ultimate-exam-question-finder/"
+        "Edexcel Higher Exam Questions",
+        `Open GCSE Edexcel Higher exam questions for ${topic}, including mark schemes and worked solutions.`,
+        `https://mrbartonmaths.com/ultimate-exam-question-finder/#qual=gcse&board=Edexcel&tier=H&q=${encodeURIComponent(topic)}`
     );
 
 window.LOCKIN_RESOURCES = {
