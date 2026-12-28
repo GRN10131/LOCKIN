@@ -14,6 +14,7 @@ const attendeeCount = document.getElementById("attendee-count");
 const selectAllButton = document.getElementById("select-all");
 const startButton = document.getElementById("start-session");
 const subjectSelect = document.getElementById("subject");
+const organiserSelect = document.getElementById("organiser");
 const errorMessage = document.getElementById("error-message");
 
 // Create member selection cards
@@ -37,13 +38,33 @@ members.forEach(name => {
     memberList.appendChild(label);
 });
 
-// Get selected members
 function getSelectedMembers() {
     return [...memberList.querySelectorAll("input:checked")]
         .map(input => input.value);
 }
 
-// Update attendee counter
+// Update organiser choices
+function updateOrganiserOptions() {
+    const selected = getSelectedMembers();
+    const previous = organiserSelect.value;
+
+    organiserSelect.innerHTML =
+        '<option value="">Choose the organiser...</option>';
+
+    selected.forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        organiserSelect.appendChild(option);
+    });
+
+    if (selected.includes(previous)) {
+        organiserSelect.value = previous;
+    } else if (selected.length === 1) {
+        organiserSelect.value = selected[0];
+    }
+}
+
 function updateAttendeeCount() {
     const selected = getSelectedMembers().length;
 
@@ -54,12 +75,12 @@ function updateAttendeeCount() {
         selected === members.length
             ? "Deselect everyone"
             : "Select everyone";
+
+    updateOrganiserOptions();
 }
 
-// Listen for member selection changes
 memberList.addEventListener("change", updateAttendeeCount);
 
-// Select or deselect all members
 selectAllButton.addEventListener("click", () => {
     const selected = getSelectedMembers().length;
     const selectEveryone = selected !== members.length;
@@ -75,12 +96,19 @@ selectAllButton.addEventListener("click", () => {
 startButton.addEventListener("click", () => {
     const attendees = getSelectedMembers();
     const subject = subjectSelect.value;
+    const organiser = organiserSelect.value;
 
     errorMessage.textContent = "";
 
     if (attendees.length === 0) {
         errorMessage.textContent =
             "Please select at least one attendee.";
+        return;
+    }
+
+    if (!organiser) {
+        errorMessage.textContent =
+            "Please choose the session organiser.";
         return;
     }
 
@@ -95,13 +123,10 @@ startButton.addEventListener("click", () => {
         JSON.stringify(attendees)
     );
 
-    sessionStorage.setItem(
-        "lockinSubject",
-        subject
-    );
+    sessionStorage.setItem("lockinSubject", subject);
+    sessionStorage.setItem("lockinOrganiser", organiser);
 
     window.location.href = "active-session.html";
 });
 
-// Initial setup
 updateAttendeeCount();
