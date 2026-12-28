@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start a Session | LOCKIN</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="session.css">
+    <script src="session.js" defer></script>
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <header class="topbar">
+            <a href="index.html" class="logo">LOCKIN<span>.</span></a>
+            <a href="index.html" class="home-link">← Back to home</a>
+        </header>
+
+        <main>
+
+            <section class="intro">
+                <div class="eyebrow">FOCUS. REVISE. IMPROVE.</div>
+                <h1>Start a <span>session.</span></h1>
+                <p>Get your group together, choose a subject and make this session count.</p>
+            </section>
+
+            <section class="setup-card">
+
+                <div class="section-heading">
+                    <div class="step-number">01</div>
+                    <div>
+                        <h2>Who's attending?</h2>
+                        <p>Select everyone who is taking part in today's session.</p>
+                    </div>
+                </div>
+
+                <div class="selection-header">
+                    <span id="attendee-count">7 members selected</span>
+                    <button id="select-all" type="button">Deselect everyone</button>
+                </div>
+
+                <div id="member-list" class="member-grid"></div>
+
+                <div class="section-divider"></div>
+
+                <div class="section-heading">
+                    <div class="step-number">02</div>
+                    <div>
+                        <h2>What are we studying?</h2>
+                        <p>Choose the main subject for this session.</p>
+                    </div>
+                </div>
+
+                <label for="subject" class="input-label">REVISION SUBJECT</label>
+
+                <select id="subject">
+                    <option value="">Choose a subject...</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="English Language">English Language</option>
+                    <option value="English Literature">English Literature</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Physics">Physics</option>
+                </select>
+
+                <div id="error-message" class="error-message"></div>
+
+                <button id="start-session" class="start-button" type="button">
+                    Start session <span>→</span>
+                </button>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <span>LOCKIN GCSE REVISION</span>
+            <span>Make the hour count.</span>
+        </footer>
+
+    </div>
+
+</body>
+</html>
