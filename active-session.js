@@ -356,8 +356,11 @@ function openCategory(name) {
             // Snapshot attendees at the start of this subtopic.
             currentAttendees = attendees.slice();
 
-            $("current-topic").textContent = topic;
+                   $("current-topic").textContent = topic;
             $("current-category").textContent = category;
+
+            // Load revision resources for this subtopic.
+            renderResources(topic, category);
 
             show("work");
         };
