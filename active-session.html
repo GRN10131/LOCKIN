@@ -5,7 +5,9 @@
 <title>Active Session | LOCKIN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="active-session.css"><script src="active-session.js" defer></script>
+<link rel="stylesheet" href="active-session.css">
+<script src="resources.js" defer></script>
+<script src="active-session.js" defer></script>
 </head>
 <body><div class="page">
 <header><a class="logo" href="index.html">LOCKIN<span>.</span></a><a class="back" href="session.html">← Setup</a></header>
@@ -25,7 +27,14 @@
 </section>
 <section id="library" class="panel"><div class="panel-head"><div><small>REVISION LIBRARY</small><h2>Choose a topic area</h2><p>Select a category to see its subtopics.</p></div><div class="counter"><strong id="done-count">0</strong><small>COMPLETED</small></div></div><div id="categories" class="categories"></div></section>
 <section id="subtopics" class="panel hidden"><button id="back" class="text-button">← All topic areas</button><small class="kicker">MATHEMATICS</small><h2 id="category-title"></h2><p>Choose the subtopic your group is working on.</p><div id="topic-list" class="topic-list"></div></section>
-<section id="work" class="panel hidden"><small class="kicker">CURRENT SUBTOPIC</small><h2 id="current-topic"></h2><p id="current-category"></p><div class="hint"><b>Work through this together</b><p>When you've finished revising, mark this subtopic complete. Everyone attending will record their own confidence rating.</p></div><button id="complete" class="primary">Complete subtopic and rate confidence <span>→</span></button><button id="change-topic" class="text-button">Choose a different subtopic</button></section>
+<section id="work" class="panel hidden"><small class="kicker">CURRENT SUBTOPIC</small><h2 id="current-topic"></h2><p id="current-category"></p><div class="hint"><b>Work through this together</b><p>When you've finished revising, mark this subtopic complete. Everyone attending will record their own confidence rating.</p></div><div class="resources-panel">
+    <div class="resources-heading">
+        <small class="kicker">REVISION RESOURCES</small>
+        <h3>Useful links for this subtopic</h3>
+        <p>We've picked out some places to help you revise.</p>
+    </div>
+    <div id="resource-list" class="resource-list"></div>
+</div><button id="complete" class="primary">Complete subtopic and rate confidence <span>→</span></button><button id="change-topic" class="text-button">Choose a different subtopic</button></section>
 <section id="ratings" class="panel hidden"><small class="kicker">SESSION CHECK-IN</small><h2>How confident is everyone?</h2><p>Each attendee should choose their own rating for this subtopic.</p><div id="rating-list" class="rating-list"></div><p id="rating-error" class="error"></p><div class="actions"><button id="cancel-rating" class="secondary">Back</button><button id="save-rating" class="primary">Save ratings →</button></div></section>
 <div class="end-row"><button id="end-session" class="end">End session</button></div>
 </main><footer><span>LOCKIN GCSE REVISION</span><span>Make the hour count.</span></footer></div>
