@@ -1,225 +1,201 @@
 
-// LOCKIN — Pearson Edexcel GCSE Maths Higher resources
-// Three resource cards for every Number subtopic.
-
 const makeResource = (provider, title, description, url) => ({
-    provider,
-    title,
-    description,
-    url
+    provider, title, description, url
 });
 
 const MG = (title, url, description) =>
     makeResource("MATHS GENIE", title, description, url);
 
-const CM = (title, seconds, description) =>
-    makeResource(
-        "CORBETTMATHS",
-        title,
-        description,
-        `https://www.youtube.com/watch?v=6Az0ePFScLs&t=${seconds}s`
-    );
+const CM = (title, url, description) =>
+    makeResource("CORBETTMATHS", title, description, url);
 
-const MB = (title, url, description) =>
-    makeResource("MR BARTON MATHS", title, description, url);
+const MB = topic =>
+    makeResource(
+        "MR BARTON MATHS",
+        "Ultimate Exam Question Finder",
+        `Choose GCSE and Edexcel Higher, then search for: ${topic}. Find real exam questions, mark schemes and worked solutions.`,
+        "https://mrbartonmaths.com/ultimate-exam-question-finder/"
+    );
 
 window.LOCKIN_RESOURCES = {
 
     "Ordering positive and negative numbers": [
         MG("Negative Numbers",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-8-negative-numbers",
-            "Revise comparing, ordering and calculating with negative numbers."),
-        CM("Negative Numbers", 1826,
-            "Watch the section on negative numbers in the revision video."),
-        MB("Negative Numbers Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/54_negative-numbers.pdf",
-            "Try exam-style questions involving negative numbers.")
+            "Revise comparing and ordering negative numbers."),
+        CM("Ordering Numbers",
+            "https://corbettmaths.com/2019/09/02/ordering-numbers-practice-questions/",
+            "Complete the ordering numbers practice questions."),
+        MB("Ordering positive and negative numbers")
     ],
 
     "Four operations and place value": [
         MG("Place Value",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-6-place-value",
-            "Revise place value and the value of digits."),
-        CM("Place Value", 2078,
-            "Watch the place value section of the revision video."),
-        MB("Place Value Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/53_place-value.pdf",
-            "Practise questions involving place value.")
+            "Revise place value and the four operations."),
+        CM("Using Calculations",
+            "https://corbettmaths.com/2019/09/02/using-calculations-practice-questions/",
+            "Practise calculations using the four operations."),
+        MB("Four operations and place value")
     ],
 
     "Order of operations and inverse operations": [
-        MG("BIDMAS",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-10-bidmas",
-            "Practise choosing the correct order for calculations."),
-        CM("Order of Operations", 448,
-            "Watch the section on BODMAS and order of operations."),
-        MB("Powers, Roots and BIDMAS Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/24_powers_roots_bidmas2.pdf",
-            "Practise BIDMAS, powers and roots.")
+        MG("Powers and Roots",
+            "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-9-powers-and-roots",
+            "Revise calculations involving powers and roots."),
+        CM("Order of Operations",
+            "https://corbettmaths.com/2019/09/02/order-of-operations-practice-questions/",
+            "Practise using BIDMAS correctly."),
+        MB("Order of operations and inverse operations")
     ],
 
     "Factors, multiples, primes, HCF and LCM": [
         MG("Prime Factors, HCF and LCM",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-3-prime-factors-hcf-and-lcm",
-            "Revise factors, multiples, prime numbers, HCF and LCM."),
-        CM("LCM and HCF", 2865,
-            "Watch the section on lowest common multiples and highest common factors."),
-        MB("Factors, Multiples and Primes Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/23_factors-multiples-primes2.pdf",
-            "Practise identifying factors, multiples and primes.")
+            "Revise factors, multiples, primes, HCF and LCM."),
+        CM("Multiples, Factors and Primes",
+            "https://corbettmaths.com/2019/09/02/multiples-factors-and-primes-practice-questions/",
+            "Practise identifying factors, multiples and primes."),
+        MB("Factors, multiples, primes, HCF and LCM")
     ],
 
     "Prime factorisation": [
         MG("Prime Factors, HCF and LCM",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-3-prime-factors-hcf-and-lcm",
-            "Practise expressing numbers as products of prime factors."),
-        CM("Product of Prime Factors", 2950,
-            "Watch the section on writing numbers as products of primes."),
-        MB("HCF, LCM and Product of Primes",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/52_hcf-lcm-product-of-primes.pdf",
-            "Try exam questions on prime factorisation.")
+            "Revise expressing numbers as products of prime factors."),
+        CM("Product of Primes, LCM and HCF",
+            "https://corbettmaths.com/2019/09/02/product-of-primes-lcm-hcf-practice-questions/",
+            "Practise prime factor decomposition."),
+        MB("Prime factorisation")
     ],
 
     "Systematic listing and the product rule for counting": [
         MG("The Product Rule for Counting",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-6-6-3-the-product-rule-for-counting",
-            "Practise systematic listing and counting combinations."),
-        CM("Product Rule for Counting", 8632,
-            "Watch the section on the product rule for counting."),
-        MB("GCSE Maths Takeaway — Number",
-            "https://mrbartonmaths.com/gcse-maths-takeaway/",
-            "Browse Mr Barton's Number resources. There isn't a dedicated product-rule worksheet in the GCSE Takeaway collection.")
+            "Revise systematic listing and counting combinations."),
+        CM("Product Rule for Counting",
+            "https://corbettmaths.com/2019/10/17/product-rule-for-counting-practice-questions/",
+            "Complete the product rule practice questions."),
+        MB("Systematic listing and the product rule for counting")
     ],
 
     "Powers, roots and estimating powers and roots": [
         MG("Powers and Roots",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-9-powers-and-roots",
             "Revise powers, square roots and cube roots."),
-        CM("Powers and Roots", 2751,
-            "Watch the section on square numbers, cubes and roots."),
-        MB("Powers, Roots and BIDMAS Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/24_powers_roots_bidmas2.pdf",
-            "Practise powers and roots. For estimation, also use the dedicated resource below.")
+        CM("Square Numbers and Square Roots",
+            "https://corbettmaths.com/2019/09/02/square-numbers-and-square-roots-practice-questions/",
+            "Practise square numbers and roots. Use this alongside the estimation topic."),
+        MB("Powers, roots and estimating powers and roots")
     ],
 
     "Integer and fractional indices": [
         MG("Fractional and Negative Indices",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-6-6-2-fractional-and-negative-indices",
             "Revise integer, negative and fractional indices."),
-        CM("Indices", 2047,
-            "Watch the section on index laws and powers."),
-        MB("Fractional and Negative Indices Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/94_fractional-and-negative-indices.pdf",
-            "Practise higher-tier index questions.")
+        CM("Indices",
+            "https://corbettmaths.com/2019/09/02/indices-practice-questions/",
+            "Practise index laws and powers."),
+        MB("Integer and fractional indices")
     ],
 
     "Exact calculations with fractions and multiples of π": [
         MG("Fractions",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-2-fractions",
             "Practise exact calculations with fractions."),
-        CM("Fractions", 193,
-            "Watch the fractions section of the Higher revision video."),
-        MB("Operations with Fractions Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/27_fractions_adding_subtracting_multiplying-and-dividing2.pdf",
-            "Practise adding, subtracting, multiplying and dividing fractions.")
+        CM("Multiplying Fractions",
+            "https://corbettmaths.com/2019/09/02/multiplying-fractions-practice-questions/",
+            "Practise fraction calculations. This is supplementary to exact calculations involving π."),
+        MB("Exact calculations with fractions and multiples of pi")
     ],
 
     "Surds: simplifying and rationalising denominators": [
         MG("Surds",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-1-surds",
             "Revise simplifying surds and rationalising denominators."),
-        CM("Surds", 7833,
-            "Watch the section on surds in the Higher revision video."),
-        MB("Surds Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/95_surds.pdf",
-            "Practise higher-tier surd questions.")
+        CM("Surds",
+            "https://corbettmaths.com/2019/08/29/surds-practice-questions/",
+            "Practise simplifying and working with surds."),
+        MB("Surds: simplifying and rationalising denominators")
     ],
 
     "Standard form": [
         MG("Standard Form",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-4-standard-form",
             "Revise converting, multiplying and dividing numbers in standard form."),
-        CM("Standard Form", 3592,
-            "Watch the standard form section of the Higher revision video."),
-        MB("Standard Form Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/82_standard-form%20(1).pdf",
-            "Try exam-style standard form questions.")
+        CM("Standard Form",
+            "https://corbettmaths.com/2019/08/29/standard-form-practice-questions/",
+            "Complete the standard form practice questions."),
+        MB("Standard form")
     ],
 
     "Fractions, decimals and recurring decimals": [
         MG("Recurring Decimals to Fractions",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-6-6-1-recurring-decimals-to-fractions",
             "Practise converting recurring decimals into fractions."),
-        CM("Recurring Decimals", 1040,
-            "Watch the section on recurring decimals in the Higher revision video."),
-        MB("Recurring Decimals Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/93_recurring-decimals-into-fractions.pdf",
-            "Practise converting recurring decimals into fractions.")
+        CM("Recurring Decimals",
+            "https://corbettmaths.com/2018/04/04/recurring-decimals/",
+            "Complete the recurring decimals practice questions."),
+        MB("Fractions, decimals and recurring decimals")
     ],
 
     "Fractions in ratio problems": [
         MG("Fractions of an Amount",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-4-fractions-of-an-amount",
-            "Practise finding fractions of quantities in problems."),
-        CM("Fractions of Amounts", 4883,
-            "Watch the fractions section of the revision video."),
-        MB("Ratio Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/2.%20Grade%20D/28_ratio2.pdf",
-            "Practise sharing amounts in a ratio and connecting ratios with fractions.")
+            "Practise finding fractions of quantities."),
+        CM("Fraction of Amounts",
+            "https://corbettmaths.com/2019/08/29/fraction-of-amounts-practice-questions/",
+            "Practise finding fractions of amounts in problems."),
+        MB("Fractions in ratio problems")
     ],
 
     "Fractions and percentages as operators": [
         MG("Fractions, Decimals and Percentages",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-5-fractions-decimals-and-percentages",
-            "Revise fractions and percentages as operators."),
-        CM("Percentages", 4463,
-            "Watch the percentages section of the Higher revision video."),
-        MB("Percentages Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/51_percentages.pdf",
-            "Practise finding percentages of amounts.")
+            "Revise fractions, decimals and percentages."),
+        CM("Percentages and Fractions",
+            "https://corbettmaths.com/2019/08/29/percentages-and-fractions-practice-questions/",
+            "Practise calculations involving fractions and percentages."),
+        MB("Fractions and percentages as operators")
     ],
 
     "Units and compound measures": [
         MG("Conversions and Units",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-10-conversions-and-units",
-            "Revise converting between units and working with measurements."),
-        CM("Units", 13127,
-            "Watch the section on units in the Higher revision video."),
-        MB("Mr Barton Maths — Standards and Units",
-            "https://mrbartonmaths.com/standards-units/",
-            "Explore supplementary activities involving number, measurement and units. This isn't a dedicated GCSE compound-measures worksheet.")
+            "Revise converting units and working with measurements."),
+        CM("Metric Units",
+            "https://corbettmaths.com/2019/09/09/metric-units-practice-questions/",
+            "Practise metric unit conversions. This is a units worksheet rather than a full compound-measures worksheet."),
+        MB("Units and compound measures")
     ],
 
     "Estimation and checking calculations": [
         MG("Estimating",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-3-estimating",
-            "Practise estimating calculations and checking whether answers are sensible."),
-        CM("Estimation", 1599,
-            "Watch the estimation section of the Higher revision video."),
-        MB("Estimation Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/55_estimation.pdf",
-            "Try estimation questions and check your answers.")
+            "Practise estimating calculations and checking answers."),
+        CM("Estimation",
+            "https://corbettmaths.com/2019/09/02/estimation-practice-questions/",
+            "Complete the estimation practice questions."),
+        MB("Estimation and checking calculations")
     ],
 
     "Rounding, truncation and error intervals": [
         MG("Error Intervals",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-1-error-intervals",
-            "Revise accuracy, rounding and error intervals."),
-        CM("Error Intervals", 7242,
-            "Watch the section on error intervals in the Higher revision video."),
-        MB("Estimation Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/3.%20Grade%20C/55_estimation.pdf",
-            "Use this as supplementary practice for rounding and checking calculations.")
+            "Revise rounding, accuracy and error intervals."),
+        CM("Rounding",
+            "https://corbettmaths.com/2019/08/29/rounding-practice-questions/",
+            "Practise rounding. Corbettmaths also links to error interval practice."),
+        MB("Rounding, truncation and error intervals")
     ],
 
     "Upper and lower bounds": [
         MG("Bounds",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-2-bounds",
-            "Practise finding upper and lower bounds and using them in calculations."),
-        CM("Bounds", 7533,
-            "Watch the section on bounds in the Higher revision video."),
-        MB("Upper and Lower Bounds Worksheet",
-            "https://www.mrbartonmaths.com/resources/GCSE%20Revision/GCSE%20Maths%20Takeaway/4.%20Grades%20B%20to%20A-star/97_upper-and-lower-bounds.pdf",
-            "Practise higher-tier bounds questions.")
+            "Practise finding upper and lower bounds."),
+        CM("Limits of Accuracy",
+            "https://corbettmaths.com/2018/04/04/limits-of-accuracy/",
+            "Practise limits of accuracy and error intervals."),
+        MB("Upper and lower bounds")
     ]
 };
