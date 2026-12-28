@@ -13,18 +13,14 @@
     <link rel="stylesheet" href="session.css">
     <script src="session.js" defer></script>
 </head>
-
 <body>
-
     <div class="page-container">
-
         <header class="topbar">
             <a href="index.html" class="logo">LOCKIN<span>.</span></a>
             <a href="index.html" class="home-link">← Back to home</a>
         </header>
 
         <main>
-
             <section class="intro">
                 <div class="eyebrow">FOCUS. REVISE. IMPROVE.</div>
                 <h1>Start a <span>session.</span></h1>
@@ -32,7 +28,6 @@
             </section>
 
             <section class="setup-card">
-
                 <div class="section-heading">
                     <div class="step-number">01</div>
                     <div>
@@ -53,13 +48,30 @@
                 <div class="section-heading">
                     <div class="step-number">02</div>
                     <div>
+                        <h2>Who's organising?</h2>
+                        <p>Choose the person starting and managing this session.</p>
+                    </div>
+                </div>
+
+                <div class="organiser-picker">
+                    <label for="organiser">SESSION ORGANISER</label>
+                    <select id="organiser">
+                        <option value="">Choose the organiser...</option>
+                    </select>
+                    <p>The organiser will manage arrivals and departures during the session.</p>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <div class="section-heading">
+                    <div class="step-number">03</div>
+                    <div>
                         <h2>What are we studying?</h2>
                         <p>Choose the main subject for this session.</p>
                     </div>
                 </div>
 
                 <label for="subject" class="input-label">REVISION SUBJECT</label>
-
                 <select id="subject">
                     <option value="">Choose a subject...</option>
                     <option value="Mathematics">Mathematics</option>
@@ -75,17 +87,13 @@
                 <button id="start-session" class="start-button" type="button">
                     Start session <span>→</span>
                 </button>
-
             </section>
-
         </main>
 
         <footer>
             <span>LOCKIN GCSE REVISION</span>
             <span>Make the hour count.</span>
         </footer>
-
     </div>
-
 </body>
 </html>
