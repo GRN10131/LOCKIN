@@ -9,13 +9,12 @@ const MG = (title, url, description) =>
 const CM = (title, url, description) =>
     makeResource("CORBETTMATHS", title, description, url);
 
-
-const MB = topic =>
+const MB = searchTerm =>
     makeResource(
         "MR BARTON MATHS",
         "Edexcel Higher Exam Questions",
-        `Open GCSE Edexcel Higher exam questions for ${topic}, including mark schemes and worked solutions.`,
-        `https://mrbartonmaths.com/ultimate-exam-question-finder/#qual=gcse&board=Edexcel&tier=H&q=${encodeURIComponent(topic)}`
+        `Find Edexcel Higher exam questions for ${searchTerm}, including mark schemes and worked solutions.`,
+        `https://mrbartonmaths.com/ultimate-exam-question-finder/#qual=gcse&board=Edexcel&tier=H&q=${encodeURIComponent(searchTerm)}`
     );
 
 window.LOCKIN_RESOURCES = {
@@ -27,7 +26,7 @@ window.LOCKIN_RESOURCES = {
         CM("Ordering Numbers",
             "https://corbettmaths.com/2019/09/02/ordering-numbers-practice-questions/",
             "Complete the ordering numbers practice questions."),
-        MB("Ordering positive and negative numbers")
+        MB("Negative Numbers")
     ],
 
     "Four operations and place value": [
@@ -37,7 +36,7 @@ window.LOCKIN_RESOURCES = {
         CM("Using Calculations",
             "https://corbettmaths.com/2019/09/02/using-calculations-practice-questions/",
             "Practise calculations using the four operations."),
-        MB("Four operations and place value")
+        MB("Four Operations")
     ],
 
     "Order of operations and inverse operations": [
@@ -47,7 +46,7 @@ window.LOCKIN_RESOURCES = {
         CM("Order of Operations",
             "https://corbettmaths.com/2019/09/02/order-of-operations-practice-questions/",
             "Practise using BIDMAS correctly."),
-        MB("Order of operations and inverse operations")
+        MB("Order of Operations")
     ],
 
     "Factors, multiples, primes, HCF and LCM": [
@@ -57,7 +56,7 @@ window.LOCKIN_RESOURCES = {
         CM("Multiples, Factors and Primes",
             "https://corbettmaths.com/2019/09/02/multiples-factors-and-primes-practice-questions/",
             "Practise identifying factors, multiples and primes."),
-        MB("Factors, multiples, primes, HCF and LCM")
+        MB("Factors, Multiples, HCF and LCM")
     ],
 
     "Prime factorisation": [
@@ -67,7 +66,7 @@ window.LOCKIN_RESOURCES = {
         CM("Product of Primes, LCM and HCF",
             "https://corbettmaths.com/2019/09/02/product-of-primes-lcm-hcf-practice-questions/",
             "Practise prime factor decomposition."),
-        MB("Prime factorisation")
+        MB("Prime Factorisation")
     ],
 
     "Systematic listing and the product rule for counting": [
@@ -77,7 +76,7 @@ window.LOCKIN_RESOURCES = {
         CM("Product Rule for Counting",
             "https://corbettmaths.com/2019/10/17/product-rule-for-counting-practice-questions/",
             "Complete the product rule practice questions."),
-        MB("Systematic listing and the product rule for counting")
+        MB("Product Rule")
     ],
 
     "Powers, roots and estimating powers and roots": [
@@ -87,7 +86,7 @@ window.LOCKIN_RESOURCES = {
         CM("Square Numbers and Square Roots",
             "https://corbettmaths.com/2019/09/02/square-numbers-and-square-roots-practice-questions/",
             "Practise square numbers and roots. Use this alongside the estimation topic."),
-        MB("Powers, roots and estimating powers and roots")
+        MB("Powers and Roots")
     ],
 
     "Integer and fractional indices": [
@@ -97,7 +96,7 @@ window.LOCKIN_RESOURCES = {
         CM("Indices",
             "https://corbettmaths.com/2019/09/02/indices-practice-questions/",
             "Practise index laws and powers."),
-        MB("Integer and fractional indices")
+        MB("Indices")
     ],
 
     "Exact calculations with fractions and multiples of π": [
@@ -107,7 +106,7 @@ window.LOCKIN_RESOURCES = {
         CM("Multiplying Fractions",
             "https://corbettmaths.com/2019/09/02/multiplying-fractions-practice-questions/",
             "Practise fraction calculations. This is supplementary to exact calculations involving π."),
-        MB("Exact calculations with fractions and multiples of pi")
+        MB("Fractions")
     ],
 
     "Surds: simplifying and rationalising denominators": [
@@ -117,7 +116,7 @@ window.LOCKIN_RESOURCES = {
         CM("Surds",
             "https://corbettmaths.com/2019/08/29/surds-practice-questions/",
             "Practise simplifying and working with surds."),
-        MB("Surds: simplifying and rationalising denominators")
+        MB("Surds")
     ],
 
     "Standard form": [
@@ -127,7 +126,7 @@ window.LOCKIN_RESOURCES = {
         CM("Standard Form",
             "https://corbettmaths.com/2019/08/29/standard-form-practice-questions/",
             "Complete the standard form practice questions."),
-        MB("Standard form")
+        MB("Standard Form")
     ],
 
     "Fractions, decimals and recurring decimals": [
@@ -137,7 +136,7 @@ window.LOCKIN_RESOURCES = {
         CM("Recurring Decimals",
             "https://corbettmaths.com/2018/04/04/recurring-decimals/",
             "Complete the recurring decimals practice questions."),
-        MB("Fractions, decimals and recurring decimals")
+        MB("Recurring Decimals")
     ],
 
     "Fractions in ratio problems": [
@@ -147,7 +146,7 @@ window.LOCKIN_RESOURCES = {
         CM("Fraction of Amounts",
             "https://corbettmaths.com/2019/08/29/fraction-of-amounts-practice-questions/",
             "Practise finding fractions of amounts in problems."),
-        MB("Fractions in ratio problems")
+        MB("Fractions and Ratio")
     ],
 
     "Fractions and percentages as operators": [
@@ -157,7 +156,7 @@ window.LOCKIN_RESOURCES = {
         CM("Percentages and Fractions",
             "https://corbettmaths.com/2019/08/29/percentages-and-fractions-practice-questions/",
             "Practise calculations involving fractions and percentages."),
-        MB("Fractions and percentages as operators")
+        MB("Fractions and Percentages")
     ],
 
     "Units and compound measures": [
@@ -167,7 +166,7 @@ window.LOCKIN_RESOURCES = {
         CM("Metric Units",
             "https://corbettmaths.com/2019/09/09/metric-units-practice-questions/",
             "Practise metric unit conversions. This is a units worksheet rather than a full compound-measures worksheet."),
-        MB("Units and compound measures")
+        MB("Compound Measures")
     ],
 
     "Estimation and checking calculations": [
@@ -177,7 +176,7 @@ window.LOCKIN_RESOURCES = {
         CM("Estimation",
             "https://corbettmaths.com/2019/09/02/estimation-practice-questions/",
             "Complete the estimation practice questions."),
-        MB("Estimation and checking calculations")
+        MB("Estimation")
     ],
 
     "Rounding, truncation and error intervals": [
@@ -187,7 +186,7 @@ window.LOCKIN_RESOURCES = {
         CM("Rounding",
             "https://corbettmaths.com/2019/08/29/rounding-practice-questions/",
             "Practise rounding. Corbettmaths also links to error interval practice."),
-        MB("Rounding, truncation and error intervals")
+        MB("Error Intervals")
     ],
 
     "Upper and lower bounds": [
@@ -197,6 +196,6 @@ window.LOCKIN_RESOURCES = {
         CM("Limits of Accuracy",
             "https://corbettmaths.com/2018/04/04/limits-of-accuracy/",
             "Practise limits of accuracy and error intervals."),
-        MB("Upper and lower bounds")
+        MB("Bounds")
     ]
 };
