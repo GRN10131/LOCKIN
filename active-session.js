@@ -4,7 +4,7 @@ const MEMBERS = [
     "Rupert", "Jake", "Jacob W"
 ];
 
-/*
+/* 
  * LOCKIN Mathematics library
  * Pearson Edexcel GCSE Mathematics Higher.
  */
