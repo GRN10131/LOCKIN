@@ -298,7 +298,7 @@ function renderResources(topic, categoryName) {
     const container = $("resource-list");
     container.replaceChildren();
 
-    const resources = window.LOCKIN_RESOURCES?.[categoryName] || [];
+ const resources = window.LOCKIN_RESOURCES?.[topic] || [];
 
     if (!resources.length) {
         const message = document.createElement("p");
