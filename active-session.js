@@ -294,6 +294,49 @@ function renderCategories() {
     });
 }
 
+function renderResources(topic, categoryName) {
+    const container = $("resource-list");
+    container.replaceChildren();
+
+    const resources = window.LOCKIN_RESOURCES?.[categoryName] || [];
+
+    if (!resources.length) {
+        const message = document.createElement("p");
+        message.className = "resource-empty";
+        message.textContent =
+            "We're adding resources for this category. Check back soon!";
+        container.appendChild(message);
+        return;
+    }
+
+    resources.forEach(resource => {
+        const card = document.createElement("article");
+        card.className = "resource-card";
+
+        const provider = document.createElement("small");
+        provider.className = "resource-provider";
+        provider.textContent = resource.provider;
+
+        const title = document.createElement("h4");
+        title.textContent = resource.title;
+
+        const description = document.createElement("p");
+        description.textContent =
+            resource.description.replaceAll("{topic}", topic);
+
+        const link = document.createElement("a");
+        link.className = "resource-link";
+        link.href = resource.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = resource.buttonText || "Open resource";
+
+        card.append(provider, title, description, link);
+        container.appendChild(card);
+    });
+}
+
+
 function openCategory(name) {
     category = name;
     $("category-title").textContent = name;
