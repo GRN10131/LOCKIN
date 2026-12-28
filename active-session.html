@@ -29,16 +29,30 @@
 <section id="ratings" class="panel hidden"><small class="kicker">SESSION CHECK-IN</small><h2>How confident is everyone?</h2><p>Each attendee should choose their own rating for this subtopic.</p><div id="rating-list" class="rating-list"></div><p id="rating-error" class="error"></p><div class="actions"><button id="cancel-rating" class="secondary">Back</button><button id="save-rating" class="primary">Save ratings →</button></div></section>
 <div class="end-row"><button id="end-session" class="end">End session</button></div>
 </main><footer><span>LOCKIN GCSE REVISION</span><span>Make the hour count.</span></footer></div>
-<div id="arrival-modal"  <div id="attendance-modal" class="overlay hidden">
+<!-- Manage attendance window -->
+<div id="attendance-modal" class="overlay hidden">
     <div class="modal">
         <button class="close" id="close-attendance">×</button>
         <small class="kicker">SESSION ORGANISER</small>
         <h2>Manage attendance</h2>
         <p>Mark someone as having left. Their completed work will remain in the session.</p>
-
         <div id="manage-attendance-list" class="manage-attendance-list"></div>
         <p id="attendance-error" class="error"></p>
     </div>
-</div> class="overlay hidden"><div class="modal"><button class="close" id="close-arrival">×</button><small class="kicker">ATTENDANCE</small><h2>Add a late arrival</h2><p>They'll be included in confidence ratings from the next subtopic onwards.</p><label for="late-person">GROUP MEMBER</label><select id="late-person"></select><p id="arrival-error" class="error"></p><button id="confirm-arrival" class="primary full">Add to session</button></div></div>
+</div>
+
+<!-- Late arrival window -->
+<div id="arrival-modal" class="overlay hidden">
+    <div class="modal">
+        <button class="close" id="close-arrival">×</button>
+        <small class="kicker">ATTENDANCE</small>
+        <h2>Add a late arrival</h2>
+        <p>They'll be included in confidence ratings from the next subtopic onwards.</p>
+        <label for="late-person">GROUP MEMBER</label>
+        <select id="late-person"></select>
+        <p id="arrival-error" class="error"></p>
+        <button id="confirm-arrival" class="primary full">Add to session</button>
+    </div>
+</div>
 <div id="summary-modal" class="overlay hidden"><div class="modal"><small class="kicker">SESSION SUMMARY</small><h2>Session complete.</h2><p id="summary-line"></p><div id="summary-content"></div><button id="finish" class="primary full">Back to home</button></div></div>
 </body></html>
