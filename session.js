@@ -9,7 +9,7 @@ const members = [
     "Jacob W"
 ];
 
-const memberList = document.getElementById("member-list");
+const memberList = document.getElementById("member-list"); 
 const attendeeCount = document.getElementById("attendee-count");
 const selectAllButton = document.getElementById("select-all");
 const startButton = document.getElementById("start-session");
