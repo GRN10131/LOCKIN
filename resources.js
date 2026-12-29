@@ -206,7 +206,7 @@ window.LOCKIN_RESOURCES = {
     ],
 
     
-    "Algebra": {
+
 
         "Algebraic notation and vocabulary": ALG(
             "Algebra Revision",
@@ -546,7 +546,6 @@ window.LOCKIN_RESOURCES = {
             "https://corbettmaths.com/2019/09/02/quadratic-nth-term-practice-questions/",
             "Practise finding the nth term, including quadratic sequences.",
             "Nth Term"
-        }
+        )
 
 };
-
