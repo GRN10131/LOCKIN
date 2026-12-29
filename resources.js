@@ -207,345 +207,344 @@ window.LOCKIN_RESOURCES = {
 
     
 
+    "Algebraic notation and vocabulary": ALG(
+        "Simplifying Algebra",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-6-simplifying-algebra/revision-guides",
+        "Revise algebraic notation, coefficients, terms and variables.",
+        "Algebra: Notation",
+        "https://corbettmaths.com/contents/?enable=algebra",
+        "Find the algebraic notation resources.",
+        "Algebraic Notation"
+    ),
 
-        "Algebraic notation and vocabulary": ALG(
-            "Algebra Revision",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Find the Algebra section and revise algebraic notation and vocabulary.",
-            "Algebra: Notation",
-            "https://corbettmaths.com/contents/?enable=algebra",
-            "Find Algebra: Notation in the Corbettmaths Algebra resources.",
-            "Algebraic Notation"
-        ),
+    "Substitution into expressions and formulae": ALG(
+        "Substitution",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-13-substitution/revision-guides",
+        "Revise substituting values into expressions and formulae.",
+        "Substitution",
+        "https://corbettmaths.com/2019/08/22/substitution-practice-questions/",
+        "Complete the substitution practice questions.",
+        "Substitution"
+    ),
 
-        "Substitution into expressions and formulae": ALG(
-            "Substitution",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise substituting values into expressions and formulae.",
-            "Substitution",
-            "https://corbettmaths.com/2019/08/22/substitution-practice-questions/",
-            "Complete the substitution practice questions.",
-            "Substitution"
-        ),
+    "Expressions, equations, formulae and identities": ALG(
+        "Writing an Expression",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-7-writing-an-expression/revision-guides",
+        "Revise forming and understanding algebraic expressions.",
+        "Expressions and Formulae",
+        "https://corbettmaths.com/contents/?enable=algebra",
+        "Find the expressions, formulae and equations resources.",
+        "Expressions Equations Formulae"
+    ),
 
-        "Expressions, equations, formulae and identities": ALG(
-            "Writing an Expression",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-7-writing-an-expression",
-            "Revise forming and understanding algebraic expressions.",
-            "Identities, Formulae and Equations",
-            "https://corbettmaths.com/contents/?enable=algebra",
-            "Find the identities, formulae and equations resources.",
-            "Expressions Equations Formulae"
-        ),
+    "Collecting like terms and simplifying expressions": ALG(
+        "Simplifying Algebra",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-6-simplifying-algebra/revision-guides",
+        "Revise collecting like terms and simplifying expressions.",
+        "Collecting Like Terms",
+        "https://corbettmaths.com/2019/08/22/collecting-like-terms-practice-questions/",
+        "Complete the collecting like terms practice questions.",
+        "Collecting Like Terms"
+    ),
 
-        "Collecting like terms and simplifying expressions": ALG(
-            "Simplifying Algebra",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-6-simplifying-algebra",
-            "Revise collecting like terms and simplifying expressions.",
-            "Collecting Like Terms",
-            "https://corbettmaths.com/2019/08/22/collecting-like-terms-practice-questions/",
-            "Complete the collecting like terms practice questions.",
-            "Collecting Like Terms"
-        ),
+    "Expanding single and multiple brackets": ALG(
+        "Expanding and Factorising",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-8-expanding-and-factorising/revision-guides",
+        "Revise expanding single and multiple brackets.",
+        "Expanding Brackets",
+        "https://corbettmaths.com/2019/08/22/expanding-brackets-practice-questions/",
+        "Practise expanding brackets.",
+        "Expanding Brackets"
+    ),
 
-        "Expanding single and multiple brackets": ALG(
-            "Expanding Brackets",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise expanding single and double brackets.",
-            "Expanding Brackets",
-            "https://corbettmaths.com/2019/08/22/expanding-brackets-practice-questions/",
-            "Practise expanding brackets, including more challenging examples.",
-            "Expanding Brackets"
-        ),
+    "Factorising expressions and quadratics": ALG(
+        "Expanding and Factorising",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-8-expanding-and-factorising/revision-guides",
+        "Revise factorising expressions and quadratic expressions.",
+        "Factorising",
+        "https://corbettmaths.com/2019/08/29/factorising-practice-questions/",
+        "Practise factorising algebraic expressions.",
+        "Factorising"
+    ),
 
-        "Factorising expressions and quadratics": ALG(
-            "Factorising",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise factorising expressions and quadratic expressions.",
-            "Factorising",
-            "https://corbettmaths.com/2019/08/29/factorising-practice-questions/",
-            "Practise factorising algebraic expressions.",
-            "Factorising"
-        ),
+    "Algebraic fractions": ALG(
+        "Algebraic Fractions",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-6-algebraic-fractions/revision-guides",
+        "Revise simplifying and calculating with algebraic fractions.",
+        "Algebraic Fractions",
+        "https://corbettmaths.com/2019/08/22/algebraic-fractions-practice-questions/",
+        "Practise simplifying algebraic fractions.",
+        "Algebraic Fractions"
+    ),
 
-        "Algebraic fractions": ALG(
-            "Algebraic Fractions",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise simplifying and calculating with algebraic fractions.",
-            "Algebraic Fractions",
-            "https://corbettmaths.com/2019/08/22/algebraic-fractions-practice-questions/",
-            "Practise simplifying and manipulating algebraic fractions.",
-            "Algebraic Fractions"
-        ),
+    "Laws of indices in algebra": ALG(
+        "Indices",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-2-indices/revision-guides",
+        "Revise applying index laws to algebraic expressions.",
+        "Indices",
+        "https://corbettmaths.com/2019/09/02/indices-practice-questions/",
+        "Practise using the laws of indices.",
+        "Indices"
+    ),
 
-        "Laws of indices in algebra": ALG(
-            "Indices",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise applying index laws to algebraic expressions.",
-            "Indices",
-            "https://corbettmaths.com/2019/09/02/indices-practice-questions/",
-            "Practise using the laws of indices.",
-            "Indices"
-        ),
+    "Rearranging formulae and changing the subject": ALG(
+        "Changing the Subject",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-6-changing-the-subject-of-a-formula/revision-guides",
+        "Revise rearranging formulae to change the subject.",
+        "Changing the Subject",
+        "https://corbettmaths.com/2018/04/04/changing-the-subject/",
+        "Practise rearranging formulae.",
+        "Changing the Subject"
+    ),
 
-        "Rearranging formulae and changing the subject": ALG(
-            "Changing the Subject",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise rearranging formulae to change the subject.",
-            "Changing the Subject",
-            "https://corbettmaths.com/2018/04/04/changing-the-subject/",
-            "Practise rearranging formulae.",
-            "Changing the Subject"
-        ),
+    "Algebraic identities, arguments and proof": ALG(
+        "Proof",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-3-proof/revision-guides",
+        "Revise algebraic identities and mathematical proof.",
+        "Algebraic Proof",
+        "https://corbettmaths.com/contents/?enable=algebra",
+        "Find the algebraic proof resources.",
+        "Algebraic Proof"
+    ),
 
-        "Algebraic identities, arguments and proof": ALG(
-            "Algebraic Proof",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise algebraic identities and mathematical proof.",
-            "Algebra: Proof",
-            "https://corbettmaths.com/contents/?enable=algebra",
-            "Find the algebraic proof and identity resources.",
-            "Algebraic Proof"
-        ),
+    "Functions, inverse functions and composite functions": ALG(
+        "Inverse and Composite Functions",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-9-inverse-and-composite-functions/revision-guides",
+        "Revise function notation, inverse functions and composite functions.",
+        "Functions",
+        "https://corbettmaths.com/more/further-maths/",
+        "Find function notation and composite function resources.",
+        "Functions"
+    ),
 
-        "Functions, inverse functions and composite functions": ALG(
-            "Functions",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise function notation, inverse functions and composite functions.",
-            "Functions",
-            "https://corbettmaths.com/more/further-maths/",
-            "Find the function notation, inverse function and composite function practice questions.",
-            "Functions"
-        ),
+    "Coordinates in all four quadrants": ALG(
+        "Coordinates",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-12-coordinates/revision-guides",
+        "Revise plotting and interpreting coordinates in four quadrants.",
+        "Coordinates",
+        "https://corbettmaths.com/contents/?enable=algebra",
+        "Find the coordinate and graph resources.",
+        "Coordinates"
+    ),
 
-        "Coordinates in all four quadrants": ALG(
-            "Coordinates",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise plotting and interpreting coordinates in four quadrants.",
-            "Coordinates",
-            "https://corbettmaths.com/contents/?enable=algebra",
-            "Find the coordinate and graph resources.",
-            "Coordinates"
-        ),
+    "Straight-line graphs and equations of lines": ALG(
+        "Drawing Linear Graphs",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-15-drawing-linear-graphs/revision-guides",
+        "Revise drawing and interpreting straight-line graphs.",
+        "Drawing Linear Graphs",
+        "https://corbettmaths.com/2019/09/02/drawing-linear-graphs-practice-questions/",
+        "Practise drawing straight-line graphs.",
+        "Linear Graphs"
+    ),
 
-        "Straight-line graphs and equations of lines": ALG(
-            "Drawing Linear Graphs",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-15-drawing-linear-graphs",
-            "Revise drawing and interpreting straight-line graphs.",
-            "Drawing Linear Graphs",
-            "https://corbettmaths.com/2019/09/02/drawing-linear-graphs-practice-questions/",
-            "Practise drawing straight-line graphs.",
-            "Linear Graphs"
-        ),
+    "Gradients, intercepts and parallel or perpendicular lines": ALG(
+        "Parallel and Perpendicular Lines",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-6-6-6-parallel-and-perpendicular-lines/revision-guides",
+        "Revise gradients, intercepts and parallel or perpendicular lines.",
+        "Gradients and Equations of Lines",
+        "https://corbettmaths.com/contents/?enable=algebra",
+        "Find gradient and equation of a line resources.",
+        "Gradient"
+    ),
 
-        "Gradients, intercepts and parallel or perpendicular lines": ALG(
-            "Gradients and Lines",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise gradients, intercepts and equations of parallel and perpendicular lines.",
-            "Gradients and Equations of Lines",
-            "https://corbettmaths.com/contents/?enable=algebra",
-            "Find the gradient and equation of a line practice resources.",
-            "Gradient"
-        ),
+    "Quadratic graphs, roots and turning points": ALG(
+        "Drawing Quadratic Graphs",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-9-drawing-quadratic-graphs/revision-guides",
+        "Revise quadratic graphs, roots and turning points.",
+        "Quadratic Graphs",
+        "https://corbettmaths.com/contents/?enable=algebra",
+        "Find the quadratic graph practice questions.",
+        "Quadratic Graphs"
+    ),
 
-        "Quadratic graphs, roots and turning points": ALG(
-            "Drawing Quadratic Graphs",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-9-drawing-quadratic-graphs",
-            "Revise quadratic graphs, roots and turning points.",
-            "Quadratic Graphs",
-            "https://corbettmaths.com/contents/?enable=algebra",
-            "Find the quadratic graph practice questions.",
-            "Quadratic Graphs"
-        ),
+    "Completing the square to find turning points": ALG(
+        "Completing the Square",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-4-completing-the-square/revision-guides",
+        "Revise completing the square and finding turning points.",
+        "Completing the Square",
+        "https://corbettmaths.com/contents/?enable=algebra",
+        "Find the completing the square practice questions.",
+        "Completing the Square"
+    ),
 
-        "Completing the square to find turning points": ALG(
-            "Completing the Square",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise completing the square and finding turning points.",
-            "Completing the Square",
-            "https://corbettmaths.com/contents/?enable=algebra",
-            "Find the completing the square practice questions.",
-            "Completing the Square"
-        ),
+    "Sketching linear, quadratic, cubic and reciprocal graphs": ALG(
+        "Drawing Other Graphs",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-10-drawing-other-graphs-cubic-reciprocal/revision-guides",
+        "Revise sketching and recognising different types of graphs.",
+        "Graphs",
+        "https://corbettmaths.com/contents/?enable=algebra",
+        "Find graph sketching resources.",
+        "Sketching Graphs"
+    ),
 
-        "Sketching linear, quadratic, cubic and reciprocal graphs": ALG(
-            "Sketching Graphs",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise sketching and recognising different types of graphs.",
-            "Graphs",
-            "https://corbettmaths.com/contents/?enable=algebra",
-            "Find the graph sketching resources.",
-            "Sketching Graphs"
-        ),
+    "Exponential and trigonometric graphs": ALG(
+        "Exponential and Trigonometric Graphs",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-8-trigonometric-and-exponential-graphs/revision-guides",
+        "Revise recognising exponential and trigonometric graphs.",
+        "Graphs",
+        "https://corbettmaths.com/contents/?enable=algebra",
+        "Find exponential and trigonometric graph resources.",
+        "Exponential Trigonometric Graphs"
+    ),
 
-        "Exponential and trigonometric graphs": ALG(
-            "Exponential and Trigonometric Graphs",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise recognising exponential and trigonometric graphs.",
-            "Graphs",
-            "https://corbettmaths.com/contents/?enable=algebra",
-            "Find the exponential and trigonometric graph resources.",
-            "Exponential Trigonometric Graphs"
-        ),
+    "Translations and reflections of graphs": ALG(
+        "Transforming Graphs",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-2-transforming-graphs-y-f-x/revision-guides",
+        "Revise translating and reflecting graphs.",
+        "Transformations of Graphs",
+        "https://corbettmaths.com/2019/09/06/transformations-of-graphs-practice-questions/",
+        "Practise transformations of graphs.",
+        "Transformations of Graphs"
+    ),
 
-        "Translations and reflections of graphs": ALG(
-            "Transformations of Graphs",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise translating and reflecting graphs.",
-            "Transformations of Graphs",
-            "https://corbettmaths.com/2019/09/06/transformations-of-graphs-practice-questions/",
-            "Practise transformations of graphs.",
-            "Transformations of Graphs"
-        ),
+    "Graphs in real-life and non-standard contexts": ALG(
+        "Real-Life Graphs",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-16-real-life-and-distance-time-graphs/revision-guides",
+        "Revise interpreting graphs in real-life situations.",
+        "Real-Life Graphs",
+        "https://corbettmaths.com/contents/?enable=algebra",
+        "Find real-life graph practice resources.",
+        "Real Life Graphs"
+    ),
 
-        "Graphs in real-life and non-standard contexts": ALG(
-            "Real-Life Graphs",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise interpreting graphs in real-life situations.",
-            "Real-Life Graphs",
-            "https://corbettmaths.com/contents/?enable=algebra",
-            "Find real-life graph practice resources.",
-            "Real Life Graphs"
-        ),
+    "Gradients and areas under graphs": ALG(
+        "Gradients and Areas",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-14-gradient-of-a-line/revision-guides",
+        "Revise gradients and estimating areas under graphs.",
+        "Graphs",
+        "https://corbettmaths.com/contents/?enable=algebra",
+        "Find graph gradient and area resources.",
+        "Gradient Area Graphs"
+    ),
 
-        "Gradients and areas under graphs": ALG(
-            "Gradients and Areas",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise gradients and estimating areas under graphs.",
-            "Graphs",
-            "https://corbettmaths.com/contents/?enable=algebra",
-            "Find graph gradient and area resources.",
-            "Gradient Area Graphs"
-        ),
+    "Equation of a circle and tangents to a circle": ALG(
+        "Equation of a Circle",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel",
+        "Find resources for equations of circles and tangents.",
+        "Equation of a Circle",
+        "https://corbettmaths.com/contents/?enable=algebra",
+        "Find equation of a circle and tangent resources.",
+        "Equation of a Circle"
+    ),
 
-        "Equation of a circle and tangents to a circle": ALG(
-            "Equation of a Circle",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise equations of circles and tangents to circles.",
-            "Equation of a Circle",
-            "https://corbettmaths.com/contents/?enable=algebra",
-            "Find the equation of a circle and tangent resources.",
-            "Equation of a Circle"
-        ),
+    "Solving linear equations": ALG(
+        "Solving Equations",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-14-solving-equations/revision-guides",
+        "Revise solving linear equations.",
+        "Solving Equations",
+        "https://corbettmaths.com/2019/08/28/solving-equations-practice-questions/",
+        "Complete the solving equations practice questions.",
+        "Solving Equations"
+    ),
 
-        "Solving linear equations": ALG(
-            "Solving Equations",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-14-solving-equations",
-            "Revise solving linear equations.",
-            "Solving Equations",
-            "https://corbettmaths.com/2019/08/28/solving-equations-practice-questions/",
-            "Complete the solving equations practice questions.",
-            "Solving Equations"
-        ),
+    "Solving quadratic equations: factorising, completing the square and formula": ALG(
+        "Solving Quadratics",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-8-solving-quadratics/revision-guides",
+        "Revise solving quadratic equations using different methods.",
+        "Solving Quadratics",
+        "https://corbettmaths.com/2018/04/04/solving-quadratics/",
+        "Practise solving quadratic equations.",
+        "Quadratic Equations"
+    ),
 
-        "Solving quadratic equations: factorising, completing the square and formula": ALG(
-            "Solving Quadratics",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise solving quadratic equations using different methods.",
-            "Solving Quadratics",
-            "https://corbettmaths.com/2018/04/04/solving-quadratics/",
-            "Practise solving quadratic equations.",
-            "Quadratic Equations"
-        ),
+    "Simultaneous equations: linear and linear": ALG(
+        "Simultaneous Equations",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-11-simultaneous-equations/revision-guides",
+        "Revise solving pairs of simultaneous linear equations.",
+        "Simultaneous Equations",
+        "https://corbettmaths.com/2019/09/05/simultaneous-equations-practice-questions/",
+        "Practise solving simultaneous equations.",
+        "Simultaneous Equations"
+    ),
 
-        "Simultaneous equations: linear and linear": ALG(
-            "Simultaneous Equations",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise solving pairs of simultaneous linear equations.",
-            "Simultaneous Equations",
-            "https://corbettmaths.com/2019/09/05/simultaneous-equations-practice-questions/",
-            "Practise solving simultaneous equations.",
-            "Simultaneous Equations"
-        ),
+    "Simultaneous equations: linear and quadratic": ALG(
+        "Quadratic Simultaneous Equations",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-1-quadratic-simultaneous-equations/revision-guides",
+        "Revise solving simultaneous linear and quadratic equations.",
+        "Non-Linear Simultaneous Equations",
+        "https://corbettmaths.com/2019/09/05/non-linear-simultaneous-equations-practice-questions/",
+        "Practise solving non-linear simultaneous equations.",
+        "Non Linear Simultaneous Equations"
+    ),
 
-        "Simultaneous equations: linear and quadratic": ALG(
-            "Quadratic Simultaneous Equations",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise solving simultaneous linear and quadratic equations.",
-            "Non-Linear Simultaneous Equations",
-            "https://corbettmaths.com/2019/09/05/non-linear-simultaneous-equations-practice-questions/",
-            "Practise solving non-linear simultaneous equations.",
-            "Non Linear Simultaneous Equations"
-        ),
+    "Numerical methods and iteration": ALG(
+        "Iteration",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-10-iteration/revision-guides",
+        "Revise numerical methods and iterative processes.",
+        "Iteration",
+        "https://corbettmaths.com/2017/06/13/iteration-worksheet/",
+        "Complete the iteration practice questions.",
+        "Iteration"
+    ),
 
-        "Numerical methods and iteration": ALG(
-            "Iteration",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise numerical methods and iterative processes.",
-            "Iteration",
-            "https://corbettmaths.com/2017/06/13/iteration-worksheet/",
-            "Complete the iteration practice questions.",
-            "Iteration"
-        ),
+    "Forming and solving equations from problems": ALG(
+        "Forming and Solving Equations",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-6-forming-and-solving-equations/revision-guides",
+        "Revise forming equations from worded problems and solving them.",
+        "Forming Expressions",
+        "https://corbettmaths.com/2019/08/22/forming-expressions-practice-questions/",
+        "Practise forming algebraic expressions from problems.",
+        "Forming Equations"
+    ),
 
-        "Forming and solving equations from problems": ALG(
-            "Forming and Solving Equations",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-6-forming-and-solving-equations",
-            "Revise forming equations from worded problems and solving them.",
-            "Forming Expressions",
-            "https://corbettmaths.com/2019/08/22/forming-expressions-practice-questions/",
-            "Practise forming algebraic expressions from problems.",
-            "Forming Equations"
-        ),
+    "Linear inequalities in one and two variables": ALG(
+        "Inequalities",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-5-inequalities/revision-guides",
+        "Revise solving and representing linear inequalities.",
+        "Inequalities",
+        "https://corbettmaths.com/2019/08/29/inequalities-practice-questions/",
+        "Practise solving inequalities.",
+        "Linear Inequalities"
+    ),
 
-        "Linear inequalities in one and two variables": ALG(
-            "Inequalities",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise solving and representing linear inequalities.",
-            "Inequalities",
-            "https://corbettmaths.com/2019/08/29/inequalities-practice-questions/",
-            "Practise solving inequalities.",
-            "Linear Inequalities"
-        ),
+    "Quadratic inequalities": ALG(
+        "Quadratic Inequalities",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-6-quadratic-inequalities/revision-guides",
+        "Revise solving quadratic inequalities.",
+        "Quadratic Inequalities",
+        "https://corbettmaths.com/2019/09/09/quadratic-inequalities-practice-questions/",
+        "Practise solving quadratic inequalities.",
+        "Quadratic Inequalities"
+    ),
 
-        "Quadratic inequalities": ALG(
-            "Quadratic Inequalities",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise solving quadratic inequalities.",
-            "Quadratic Inequalities",
-            "https://corbettmaths.com/2019/09/09/quadratic-inequalities-practice-questions/",
-            "Practise solving quadratic inequalities.",
-            "Quadratic Inequalities"
-        ),
+    "Generating sequences from term-to-term and position-to-term rules": ALG(
+        "Sequences",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-7-sequences-nth-term/revision-guides",
+        "Revise generating sequences from different rules.",
+        "Sequences",
+        "https://corbettmaths.com/2019/09/05/sequences-practice-questions/",
+        "Practise generating and continuing sequences.",
+        "Sequences"
+    ),
 
-        "Generating sequences from term-to-term and position-to-term rules": ALG(
-            "Sequences",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise generating sequences from different rules.",
-            "Sequences",
-            "https://corbettmaths.com/2019/09/05/sequences-practice-questions/",
-            "Practise generating and continuing sequences.",
-            "Sequences"
-        ),
+    "Special sequences: triangular, square, cube and Fibonacci": ALG(
+        "Sequences",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-7-sequences-nth-term/revision-guides",
+        "Revise recognising and continuing special number sequences.",
+        "Sequences Patterns",
+        "https://corbettmaths.com/2019/09/05/sequences-patterns-practice-questions/",
+        "Practise recognising and continuing number sequences.",
+        "Special Sequences"
+    ),
 
-        "Special sequences: triangular, square, cube and Fibonacci": ALG(
-            "Special Sequences",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise triangular, square, cube and Fibonacci sequences.",
-            "Sequences Patterns",
-            "https://corbettmaths.com/2019/09/05/sequences-patterns-practice-questions/",
-            "Practise recognising and continuing number sequences.",
-            "Special Sequences"
-        ),
+    "Arithmetic, quadratic and geometric sequences": ALG(
+        "Sequences",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-7-sequences-nth-term/revision-guides",
+        "Revise arithmetic, quadratic and geometric sequences.",
+        "Sequences",
+        "https://corbettmaths.com/2019/09/05/sequences-practice-questions/",
+        "Practise working with different types of sequences.",
+        "Arithmetic Quadratic Geometric Sequences"
+    ),
 
-        "Arithmetic, quadratic and geometric sequences": ALG(
-            "Arithmetic and Quadratic Sequences",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel",
-            "Revise arithmetic, quadratic and geometric sequences.",
-            "Sequences",
-            "https://corbettmaths.com/2019/09/05/sequences-practice-questions/",
-            "Practise working with different types of sequences.",
-            "Arithmetic Quadratic Geometric Sequences"
-        ),
-
-            "Finding the nth term of linear and quadratic sequences": ALG(
-            "Nth Term",
-            "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-7-sequences-nth-term",
-            "Revise finding the nth term of linear and quadratic sequences.",
-            "Nth Term",
-            "https://corbettmaths.com/2019/09/02/quadratic-nth-term-practice-questions/",
-            "Practise finding the nth term, including quadratic sequences.",
-            "Nth Term"
-        )
+    "Finding the nth term of linear and quadratic sequences": ALG(
+        "Nth Term of a Quadratic Sequence",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-5-the-nth-term-of-a-quadratic-sequence/revision-guides",
+        "Revise finding the nth term of linear and quadratic sequences.",
+        "Nth Term",
+        "https://corbettmaths.com/2019/09/02/quadratic-nth-term-practice-questions/",
+        "Practise finding the nth term, including quadratic sequences.",
+        "Nth Term"
+    )
 
 };
