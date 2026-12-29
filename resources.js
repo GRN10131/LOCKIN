@@ -538,7 +538,7 @@ window.LOCKIN_RESOURCES = {
             "Arithmetic Quadratic Geometric Sequences"
         ),
 
-        "Finding the nth term of linear and quadratic sequences": ALG(
+            "Finding the nth term of linear and quadratic sequences": ALG(
             "Nth Term",
             "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-7-sequences-nth-term",
             "Revise finding the nth term of linear and quadratic sequences.",
@@ -547,6 +547,6 @@ window.LOCKIN_RESOURCES = {
             "Practise finding the nth term, including quadratic sequences.",
             "Nth Term"
         )
-    },
 
 };
+
