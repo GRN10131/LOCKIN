@@ -545,6 +545,227 @@ window.LOCKIN_RESOURCES = {
         "https://corbettmaths.com/2019/09/02/quadratic-nth-term-practice-questions/",
         "Practise finding the nth term, including quadratic sequences.",
         "Nth Term"
+
+    ),
+
+    "Converting units and compound units": ALG(
+        "Conversions and Units",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-10-conversions-and-units/revision-guides",
+        "Revise converting units and working with compound units.",
+        "Metric Units",
+        "https://corbettmaths.com/2019/09/09/metric-units-practice-questions/",
+        "Practise converting between metric units.",
+        "Unit Conversions"
+    ),
+
+    "Scale factors, scale drawings and maps": ALG(
+        "Scale Drawings",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-11-scale-drawings/revision-guides",
+        "Revise scale factors, scale drawings and maps.",
+        "Scales and Maps",
+        "https://corbettmaths.com/2019/09/05/scales-and-maps-practice-questions/",
+        "Complete the scales and maps practice questions.",
+        "Scale Drawings"
+    ),
+
+    "Expressing one quantity as a fraction of another": ALG(
+        "Ratio",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-5-ratio/revision-guides",
+        "Revise expressing one quantity as a fraction of another.",
+        "Ratio: Expressing as Fractions or Percentages",
+        "https://corbettmaths.com/contents/",
+        "Find the ratio expressing as fractions and percentages practice questions.",
+        "Ratio as a Fraction"
+    ),
+
+    "Writing and simplifying ratios": ALG(
+        "Writing and Simplifying Ratio",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-4-writing-and-simplifying-ratio/revision-guides",
+        "Revise writing ratios and simplifying them into their simplest form.",
+        "Ratio",
+        "https://corbettmaths.com/contents/",
+        "Find the ratio simplifying practice questions.",
+        "Simplifying Ratios"
+    ),
+
+    "Sharing amounts in a ratio": ALG(
+        "Ratio",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-5-ratio/revision-guides",
+        "Revise sharing amounts into parts using a given ratio.",
+        "Sharing in a Ratio",
+        "https://corbettmaths.com/contents/",
+        "Find the ratio sharing the total practice questions.",
+        "Sharing in a Ratio"
+    ),
+
+    "Ratio in context: mixing, scaling and concentration": ALG(
+        "Proportion",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-6-proportion/revision-guides",
+        "Apply ratios to recipes, mixing, scaling and concentration problems.",
+        "Recipes",
+        "https://corbettmaths.com/contents/",
+        "Find the recipes and proportion practice questions.",
+        "Ratio Problems"
+    ),
+
+    "Multiplicative relationships, ratios and fractions": ALG(
+        "Writing a Ratio as a Fraction or Linear Function",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-1-writing-a-ratio-as-a-fraction-or-linear-function/revision-guides",
+        "Connect ratios, fractions and multiplicative relationships.",
+        "Ratio",
+        "https://corbettmaths.com/contents/",
+        "Find ratio and fraction practice questions.",
+        "Ratio Fractions"
+    ),
+
+    "Proportion as equality of ratios": ALG(
+        "Proportion",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-6-proportion/revision-guides",
+        "Revise proportion as equality between two ratios.",
+        "Direct and Inverse Proportion",
+        "https://corbettmaths.com/2019/09/02/direct-and-inverse-proportion-practice-questions/",
+        "Practise using proportional relationships.",
+        "Proportion"
+    ),
+
+    "Connecting ratios, fractions and linear functions": ALG(
+        "Writing a Ratio as a Fraction or Linear Function",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-1-writing-a-ratio-as-a-fraction-or-linear-function/revision-guides",
+        "Connect ratios and fractions to linear relationships.",
+        "Ratio: Equations and Ratios",
+        "https://corbettmaths.com/contents/",
+        "Find ratio equations and relationships practice questions.",
+        "Ratio Linear Functions"
+    ),
+
+    "Percentages, percentage change and original values": ALG(
+        "Reverse Percentages",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-3-reverse-percentages/revision-guides",
+        "Revise percentages, percentage change and reverse percentages.",
+        "Reverse Percentages",
+        "https://corbettmaths.com/2019/09/02/reverse-percentages-practice-questions/",
+        "Practise finding original values and percentage changes.",
+        "Reverse Percentages"
+    ),
+
+    "Simple interest and financial mathematics": ALG(
+        "Compound Interest and Depreciation",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-1-compound-interest-and-depreciation/revision-guides",
+        "Revise financial mathematics, including interest calculations.",
+        "Simple Interest",
+        "https://corbettmaths.com/2021/11/01/simple-interest-practice-questions/",
+        "Complete the simple interest practice questions.",
+        "Simple Interest"
+    ),
+
+    "Direct proportion": ALG(
+        "Direct and Inverse Proportion",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-2-direct-and-inverse-proportion/revision-guides",
+        "Revise direct proportion and proportional relationships.",
+        "Direct and Inverse Proportion",
+        "https://corbettmaths.com/2019/09/02/direct-and-inverse-proportion-practice-questions/",
+        "Practise direct proportion questions.",
+        "Direct Proportion"
+    ),
+
+    "Inverse proportion": ALG(
+        "Direct and Inverse Proportion",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-2-direct-and-inverse-proportion/revision-guides",
+        "Revise inverse proportion and how quantities change together.",
+        "Direct and Inverse Proportion",
+        "https://corbettmaths.com/2019/09/02/direct-and-inverse-proportion-practice-questions/",
+        "Practise inverse proportion questions.",
+        "Inverse Proportion"
+    ),
+
+    "Equations for direct and inverse proportion": ALG(
+        "Direct and Inverse Proportion",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-3-direct-and-inverse-proportion/revision-guides",
+        "Revise forming and solving equations involving direct and inverse proportion.",
+        "Direct and Inverse Proportion",
+        "https://corbettmaths.com/2019/09/02/direct-and-inverse-proportion-practice-questions/",
+        "Practise forming equations from proportional relationships.",
+        "Proportion Equations"
+    ),
+
+    "Compound measures: speed, density and pressure": ALG(
+        "Speed and Density",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-5-speed-and-density/revision-guides",
+        "Revise speed, density and compound measure calculations.",
+        "Density and Pressure",
+        "https://corbettmaths.com/2018/04/04/density-2/",
+        "Practise density questions. Pressure is covered separately in Corbettmaths.",
+        "Speed Density Pressure"
+    ),
+
+    "Comparing lengths, areas and volumes using ratios": ALG(
+        "Similar Shapes",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-20-similar-shapes-lengths/revision-guides",
+        "Revise scale factors for lengths, areas and volumes.",
+        "Similar Shapes: Sides",
+        "https://corbettmaths.com/2019/09/05/similar-shapes-sides-practice-questions/",
+        "Practise finding missing lengths in similar shapes.",
+        "Similar Shapes Area Volume"
+    ),
+
+    "Gradient as a rate of change": ALG(
+        "Gradient of a Line",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-14-gradient-of-a-line/revision-guides",
+        "Understand gradient as a rate of change.",
+        "Rates of Change",
+        "https://corbettmaths.com/2019/09/02/rates-of-change-practice-questions/",
+        "Practise interpreting rates of change.",
+        "Gradient Rate of Change"
+    ),
+
+    "Graphs of direct and inverse proportion": ALG(
+        "Direct and Inverse Proportion",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-2-direct-and-inverse-proportion/revision-guides",
+        "Revise recognising and interpreting direct and inverse proportion graphs.",
+        "Proportion Graphs",
+        "https://corbettmaths.com/contents/",
+        "Find the proportion graphs practice questions.",
+        "Proportion Graphs"
+    ),
+
+    "Average and instantaneous rates of change": ALG(
+        "Velocity Time Graphs",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-7-velocity-time-graphs/revision-guides",
+        "Revise interpreting rates of change, including average and instantaneous rates.",
+        "Rates of Change",
+        "https://corbettmaths.com/2019/09/02/rates-of-change-practice-questions/",
+        "Practise average and instantaneous rates of change.",
+        "Average Instantaneous Rate of Change"
+    ),
+
+    "Gradients of chords and tangents": ALG(
+        "Velocity Time Graphs",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-7-velocity-time-graphs/revision-guides",
+        "Revise gradients and rates of change using graphs.",
+        "Instantaneous Rate of Change",
+        "https://corbettmaths.com/contents/",
+        "Find the instantaneous rate of change practice questions.",
+        "Gradients Chords Tangents"
+    ),
+
+    "Growth and decay, including compound interest": ALG(
+        "Repeated Percentage Change",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-6-6-4-repeated-percentage-change/revision-guides",
+        "Revise compound interest, growth, decay and depreciation.",
+        "Compound Interest",
+        "https://corbettmaths.com/2019/09/02/compound-interest-practice-questions/",
+        "Complete the compound interest practice questions.",
+        "Compound Interest Growth Decay"
+    ),
+
+    "Iterative processes in growth and decay": ALG(
+        "Iteration",
+        "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-10-iteration/revision-guides",
+        "Revise using iteration to model repeated changes.",
+        "Iteration",
+        "https://corbettmaths.com/2017/06/13/iteration-worksheet/",
+        "Complete the iteration practice questions.",
+        "Iteration Growth Decay"
     )
 
 };
