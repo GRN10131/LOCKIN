@@ -1,7 +1,7 @@
 
 const $ = id => document.getElementById(id);
 
-const supabase = window.lockinSupabase;
+const db = window.lockindb;
 
 const subject = sessionStorage.getItem("lockinSubject") || "";
 const subjectId = sessionStorage.getItem("lockinSubjectId") || "";
@@ -50,7 +50,7 @@ function displayCategory(name) {
 async function initialiseSession() {
     $("subject-name").textContent = subject || "No subject selected";
 
-    if (!supabase || !subjectId || !sessionId || !attendees.length) {
+    if (!db || !subjectId || !sessionId || !attendees.length) {
         showError("Session details are missing. Please return to setup.");
         return;
     }
@@ -59,19 +59,19 @@ async function initialiseSession() {
         const [categoryResult, subtopicResult, memberResult] =
             await Promise.all([
 
-                supabase
+                db
                     .from("topic_categories")
                     .select("id, name, sort_order")
                     .eq("subject_id", subjectId)
                     .order("sort_order"),
 
-                supabase
+                db
                     .from("subtopics")
                     .select("id, category_id, name, sort_order")
                     .eq("active", true)
                     .order("sort_order"),
 
-                supabase
+                db
                     .from("members")
                     .select("id, display_name")
                     .eq("active", true)
@@ -119,7 +119,7 @@ function showError(message) {
 
 // Load previously completed subtopics and ratings
 async function loadCompletedWork() {
-    const { data, error } = await supabase
+    const { data, error } = await db
         .from("session_subtopics")
         .select("id, subtopic_id")
         .eq("session_id", sessionId);
@@ -134,7 +134,7 @@ async function loadCompletedWork() {
 
     const recordIds = records.map(item => item.id);
 
-    const { data: resultData, error: resultError } = await supabase
+    const { data: resultData, error: resultError } = await db
         .from("subtopic_results")
         .select("session_subtopic_id, member_id, confidence_rating")
         .in("session_subtopic_id", recordIds);
@@ -379,7 +379,7 @@ async function saveRatings() {
     try {
         // First create the completed subtopic record.
         const { data: sessionSubtopic, error: subtopicError } =
-            await supabase
+            await db
                 .from("session_subtopics")
                 .insert({
                     session_id: sessionId,
@@ -400,7 +400,7 @@ async function saveRatings() {
         }));
 
         if (resultRecords.length) {
-            const { error: ratingError } = await supabase
+            const { error: ratingError } = await db
                 .from("subtopic_results")
                 .insert(resultRecords);
 
@@ -411,7 +411,7 @@ async function saveRatings() {
                 );
 
                 throw new Error(
-                    "The subtopic was saved, but some ratings could not be saved. Please check Supabase before trying again."
+                    "The subtopic was saved, but some ratings could not be saved. Please check db before trying again."
                 );
             }
         }
@@ -484,7 +484,7 @@ async function markAsLeft(name) {
 
     const memberId = attendeeIds[index];
 
-    const { error } = await supabase
+    const { error } = await db
         .from("attendance")
         .update({
             departure_at: new Date().toISOString()
@@ -574,7 +574,7 @@ async function confirmArrival() {
     const member = members.find(item => item.id === memberId);
     if (!member) return;
 
-    const { error } = await supabase
+    const { error } = await db
         .from("attendance")
         .insert({
             session_id: sessionId,
@@ -663,7 +663,7 @@ async function endSession() {
 
         // Record departure for everyone still attending.
         if (attendeeIds.length) {
-            const { error: attendanceError } = await supabase
+            const { error: attendanceError } = await db
                 .from("attendance")
                 .update({ departure_at: endedAt })
                 .eq("session_id", sessionId)
@@ -673,7 +673,7 @@ async function endSession() {
         }
 
         // Finish the session.
-        const { error: sessionError } = await supabase
+        const { error: sessionError } = await db
             .from("sessions")
             .update({
                 ended_at: endedAt,
