@@ -1,372 +1,316 @@
 
-/* LOCKIN SESSION PAGE */
+let members = [];
+let subjects = [];
 
-* {
-    box-sizing: border-box;
-}
+const memberList = document.getElementById("member-list");
+const attendeeCount = document.getElementById("attendee-count");
+const selectAllButton = document.getElementById("select-all");
+const startButton = document.getElementById("start-session");
+const subjectSelect = document.getElementById("subject");
+const organiserSelect = document.getElementById("organiser");
+const errorMessage = document.getElementById("error-message");
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: #101827;
-    color: #f5f7fb;
-    font-family: "DM Sans", sans-serif;
-}
+// Load members and subjects from Supabase
+async function loadSetupData() {
+    memberList.textContent = "Loading group members...";
+    startButton.disabled = true;
 
-.page-container {
-    width: min(850px, calc(100% - 40px));
-    margin: 0 auto;
-}
+    try {
+        const [memberResult, subjectResult] = await Promise.all([
+            window.lockinSupabase
+                .from("members")
+                .select("id, display_name")
+                .eq("active", true)
+                .order("display_name"),
 
-/* HEADER */
+            window.lockinSupabase
+                .from("subjects")
+                .select("id, name")
+                .eq("active", true)
+                .order("sort_order")
+        ]);
 
-.topbar {
-    height: 74px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid #29364a;
-}
+        if (memberResult.error) throw memberResult.error;
+        if (subjectResult.error) throw subjectResult.error;
 
-.logo {
-    font-family: "Manrope", sans-serif;
-    font-size: 19px;
-    font-weight: 800;
-    color: white;
-    text-decoration: none;
-}
+        members = memberResult.data || [];
+        subjects = subjectResult.data || [];
 
-.logo span {
-    color: #ffab24;
-}
+        if (!members.length) {
+            throw new Error("No active members found.");
+        }
 
-.home-link {
-    color: #9ba9bb;
-    text-decoration: none;
-    font-size: 12px;
-}
+        if (!subjects.length) {
+            throw new Error("No active subjects found.");
+        }
 
-.home-link:hover {
-    color: #ffab24;
-}
+        renderMembers();
+        renderSubjects();
+        updateAttendeeCount();
 
-/* INTRODUCTION */
+        startButton.disabled = false;
 
-.intro {
-    text-align: center;
-    padding: 65px 15px 35px;
-}
+    } catch (error) {
+        console.error("LOCKIN: Setup loading failed:", error);
 
-.eyebrow {
-    color: #ffab24;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
+        memberList.textContent =
+            "Could not load group members or subjects.";
 
-.intro h1 {
-    font-family: "Manrope", sans-serif;
-    font-size: clamp(38px, 6vw, 52px);
-    letter-spacing: -2px;
-    margin: 17px 0 12px;
-}
-
-.intro h1 span {
-    color: #ffab24;
-}
-
-.intro p {
-    color: #a8b4c6;
-    font-size: 14px;
-    line-height: 1.7;
-    margin: 0 auto;
-    max-width: 500px;
-}
-
-/* MAIN CARD */
-
-.setup-card {
-    background: linear-gradient(145deg, #1b293e, #172337);
-    border: 1px solid #344258;
-    border-radius: 13px;
-    padding: 30px;
-    margin-bottom: 65px;
-}
-
-/* SECTION HEADINGS */
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 24px;
-}
-
-.step-number {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    background: rgba(255, 171, 36, 0.13);
-    color: #ffab24;
-    border-radius: 9px;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.section-heading h2 {
-    font-family: "Manrope", sans-serif;
-    font-size: 18px;
-    margin: 0 0 5px;
-}
-
-.section-heading p {
-    color: #9ba9bb;
-    font-size: 12px;
-    margin: 0;
-    line-height: 1.5;
-}
-
-/* ATTENDEE SELECTION */
-
-.selection-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 13px;
-}
-
-.selection-header span {
-    color: #a8b4c6;
-    font-size: 11px;
-    font-weight: 600;
-}
-
-.selection-header button {
-    background: none;
-    border: none;
-    color: #ffab24;
-    font-family: inherit;
-    font-size: 11px;
-    cursor: pointer;
-}
-
-.member-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-}
-
-.member-card {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 12px;
-    background: #202f45;
-    border: 1px solid #344258;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.member-card:hover {
-    border-color: #78869a;
-}
-
-.member-card:has(input:checked) {
-    border-color: #b47b28;
-    background: #29364a;
-}
-
-.member-card input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.custom-checkbox {
-    width: 16px;
-    height: 16px;
-    border: 1px solid #718097;
-    border-radius: 4px;
-    flex-shrink: 0;
-}
-
-.member-card input:checked + .custom-checkbox {
-    background: #ffab24;
-    border-color: #ffab24;
-    position: relative;
-}
-
-.member-card input:checked + .custom-checkbox::after {
-    content: "✓";
-    position: absolute;
-    color: #172337;
-    font-size: 11px;
-    font-weight: 800;
-    left: 3px;
-    top: 0;
-}
-
-.member-initials {
-    width: 27px;
-    height: 27px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #34465e;
-    color: #e6ebf2;
-    font-size: 9px;
-    font-weight: 700;
-    flex-shrink: 0;
-}
-
-.member-name {
-    font-size: 12px;
-    font-weight: 600;
-}
-
-/* DIVIDERS */
-
-.section-divider {
-    height: 1px;
-    background: #344258;
-    margin: 30px 0;
-}
-
-/* SUBJECT AND ORGANISER SELECTION */
-
-.input-label,
-.organiser-picker label {
-    display: block;
-    color: #a8b4c6;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    margin-bottom: 9px;
-}
-
-#subject,
-#organiser {
-    width: 100%;
-    padding: 14px;
-    background: #202f45;
-    border: 1px solid #344258;
-    border-radius: 8px;
-    color: white;
-    font-family: inherit;
-    font-size: 13px;
-    outline: none;
-}
-
-#subject:focus,
-#organiser:focus {
-    border-color: #ffab24;
-}
-
-#subject option,
-#organiser option {
-    background: #172337;
-    color: white;
-}
-
-/* ORGANISER PICKER */
-
-.organiser-picker {
-    margin: 20px 0 8px;
-    padding: 16px;
-    background: #172337;
-    border: 1px solid #2d3c52;
-    border-radius: 9px;
-}
-
-.organiser-picker label {
-    margin-bottom: 9px;
-}
-
-.organiser-picker select {
-    width: 100%;
-}
-
-.organiser-picker p {
-    color: #a8b4c6;
-    font-size: 10px;
-    line-height: 1.5;
-    margin: 8px 0 0;
-}
-
-/* ERROR MESSAGE */
-
-.error-message {
-    color: #ff9287;
-    font-size: 11px;
-    margin-top: 12px;
-    min-height: 14px;
-}
-
-/* START BUTTON */
-
-.start-button {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 15px 18px;
-    margin-top: 13px;
-    background: #ffab24;
-    border: none;
-    border-radius: 8px;
-    color: #172337;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.start-button:hover {
-    background: #ffc05b;
-    transform: translateY(-1px);
-}
-
-.start-button span {
-    font-size: 19px;
-}
-
-/* FOOTER */
-
-footer {
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid #29364a;
-    padding: 22px 0 30px;
-    color: #8290a4;
-    font-size: 9px;
-    letter-spacing: 1px;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-    .intro {
-        padding-top: 45px;
-    }
-
-    .setup-card {
-        padding: 20px;
-    }
-
-    .member-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .section-heading p {
-        max-width: 260px;
-    }
-
-    footer {
-        gap: 15px;
-        font-size: 8px;
+        errorMessage.textContent =
+            "There was a problem connecting to the database. Please refresh.";
     }
 }
+
+// Render members
+function renderMembers() {
+    memberList.innerHTML = "";
+
+    members.forEach(member => {
+        const label = document.createElement("label");
+        label.className = "member-card";
+
+        const initials = member.display_name
+            .split(" ")
+            .map(part => part[0])
+            .join("")
+            .slice(0, 2);
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = member.id;
+        checkbox.checked = true;
+
+        const customCheckbox = document.createElement("span");
+        customCheckbox.className = "custom-checkbox";
+
+        const initialsElement = document.createElement("span");
+        initialsElement.className = "member-initials";
+        initialsElement.textContent = initials;
+
+        const nameElement = document.createElement("span");
+        nameElement.className = "member-name";
+        nameElement.textContent = member.display_name;
+
+        label.append(
+            checkbox,
+            customCheckbox,
+            initialsElement,
+            nameElement
+        );
+
+        memberList.appendChild(label);
+    });
+}
+
+// Render subjects
+function renderSubjects() {
+    subjectSelect.innerHTML =
+        '<option value="">Choose a subject...</option>';
+
+    subjects.forEach(subject => {
+        const option = document.createElement("option");
+        option.value = subject.id;
+        option.textContent = subject.name;
+
+        subjectSelect.appendChild(option);
+    });
+}
+
+// Get selected member records
+function getSelectedMembers() {
+    const selectedIds = [
+        ...memberList.querySelectorAll("input:checked")
+    ].map(input => input.value);
+
+    return members.filter(member =>
+        selectedIds.includes(member.id)
+    );
+}
+
+// Update organiser dropdown
+function updateOrganiserOptions() {
+    const selected = getSelectedMembers();
+    const previous = organiserSelect.value;
+
+    organiserSelect.innerHTML =
+        '<option value="">Choose the organiser...</option>';
+
+    selected.forEach(member => {
+        const option = document.createElement("option");
+        option.value = member.id;
+        option.textContent = member.display_name;
+
+        organiserSelect.appendChild(option);
+    });
+
+    if (selected.some(member => member.id === previous)) {
+        organiserSelect.value = previous;
+    } else if (selected.length === 1) {
+        organiserSelect.value = selected[0].id;
+    }
+}
+
+function updateAttendeeCount() {
+    const selected = getSelectedMembers().length;
+
+    attendeeCount.textContent =
+        `${selected} ${selected === 1 ? "member" : "members"} selected`;
+
+    selectAllButton.textContent =
+        selected === members.length
+            ? "Deselect everyone"
+            : "Select everyone";
+
+    updateOrganiserOptions();
+}
+
+memberList.addEventListener("change", updateAttendeeCount);
+
+selectAllButton.addEventListener("click", () => {
+    const selected = getSelectedMembers().length;
+    const selectEveryone = selected !== members.length;
+
+    memberList.querySelectorAll("input").forEach(input => {
+        input.checked = selectEveryone;
+    });
+
+    updateAttendeeCount();
+});
+
+// Create a permanent session in Supabase
+async function startSession() {
+    const attendees = getSelectedMembers();
+    const subjectId = subjectSelect.value;
+    const organiserId = organiserSelect.value;
+
+    errorMessage.textContent = "";
+
+    if (!attendees.length) {
+        errorMessage.textContent =
+            "Please select at least one attendee.";
+        return;
+    }
+
+    if (!organiserId) {
+        errorMessage.textContent =
+            "Please choose the session organiser.";
+        return;
+    }
+
+    if (!subjectId) {
+        errorMessage.textContent =
+            "Please choose a subject.";
+        return;
+    }
+
+    startButton.disabled = true;
+    startButton.textContent = "Creating session...";
+
+    try {
+        // Create the session
+        const { data: session, error: sessionError } =
+            await window.lockinSupabase
+                .from("sessions")
+                .insert({
+                    subject_id: subjectId,
+                    organiser_id: organiserId,
+                    status: "active"
+                })
+                .select("id")
+                .single();
+
+        if (sessionError) throw sessionError;
+
+        // Record everyone attending
+        const attendanceRecords = attendees.map(member => ({
+            session_id: session.id,
+            member_id: member.id
+        }));
+
+        const { error: attendanceError } =
+            await window.lockinSupabase
+                .from("attendance")
+                .insert(attendanceRecords);
+
+        if (attendanceError) {
+            console.error(
+                "Session created, but attendance failed:",
+                attendanceError
+            );
+
+            throw new Error(
+                "The session was created, but attendance could not be saved. Please tell the developer before trying again."
+            );
+        }
+
+        // Keep the existing active-session page working
+        const organiser = members.find(
+            member => member.id === organiserId
+        );
+
+        const subject = subjects.find(
+            item => item.id === subjectId
+        );
+
+        sessionStorage.setItem(
+            "lockinAttendees",
+            JSON.stringify(
+                attendees.map(member => member.display_name)
+            )
+        );
+
+        sessionStorage.setItem(
+            "lockinAttendeeIds",
+            JSON.stringify(
+                attendees.map(member => member.id)
+            )
+        );
+
+        sessionStorage.setItem(
+            "lockinSubject",
+            subject.name
+        );
+
+        sessionStorage.setItem(
+            "lockinSubjectId",
+            subject.id
+        );
+
+        sessionStorage.setItem(
+            "lockinOrganiser",
+            organiser.display_name
+        );
+
+        sessionStorage.setItem(
+            "lockinOrganiserId",
+            organiser.id
+        );
+
+        sessionStorage.setItem(
+            "lockinSessionId",
+            session.id
+        );
+
+        console.log(
+            "LOCKIN: Session successfully created:",
+            session.id
+        );
+
+        window.location.href = "active-session.html";
+
+    } catch (error) {
+        console.error("LOCKIN: Could not start session:", error);
+
+        errorMessage.textContent =
+            error.message || "Could not create the session.";
+
+        startButton.disabled = false;
+        startButton.innerHTML =
+            'Start session <span>→</span>';
+    }
+}
+
+startButton.addEventListener("click", startSession);
+
+// Load the page
+loadSetupData();
