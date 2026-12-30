@@ -1,7 +1,7 @@
 
 const $ = id => document.getElementById(id);
 
-const db = window.lockindb;
+const db = window.lockinSupabase;
 
 const subject = sessionStorage.getItem("lockinSubject") || "";
 const subjectId = sessionStorage.getItem("lockinSubjectId") || "";
