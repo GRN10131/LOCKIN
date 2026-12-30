@@ -1,15 +1,7 @@
 
-const members = [
-    "Grzegorz",
-    "Wojtek",
-    "Sean",
-    "Matthew",
-    "Rupert",
-    "Jake",
-    "Jacob W"
-];
+let members = [];
 
-const memberList = document.getElementById("member-list"); 
+const memberList = document.getElementById("member-list");
 const attendeeCount = document.getElementById("attendee-count");
 const selectAllButton = document.getElementById("select-all");
 const startButton = document.getElementById("start-session");
@@ -17,26 +9,81 @@ const subjectSelect = document.getElementById("subject");
 const organiserSelect = document.getElementById("organiser");
 const errorMessage = document.getElementById("error-message");
 
+// Load active members from Supabase
+async function loadMembers() {
+    memberList.innerHTML = "<p>Loading group members...</p>";
+    startButton.disabled = true;
+
+    try {
+        const { data, error } = await window.lockinSupabase
+            .from("members")
+            .select("display_name")
+            .eq("active", true)
+            .order("display_name");
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+            throw new Error("No active group members were found.");
+        }
+
+        members = data.map(member => member.display_name);
+
+        renderMembers();
+        updateAttendeeCount();
+
+        startButton.disabled = false;
+
+    } catch (error) {
+        console.error("LOCKIN: Could not load members:", error);
+
+        memberList.innerHTML = "";
+        errorMessage.textContent =
+            "We couldn't load the group members. Please refresh the page.";
+
+    }
+}
+
 // Create member selection cards
-members.forEach(name => {
-    const label = document.createElement("label");
-    label.className = "member-card";
+function renderMembers() {
+    memberList.innerHTML = "";
 
-    const initials = name
-        .split(" ")
-        .map(part => part[0])
-        .join("")
-        .slice(0, 2);
+    members.forEach(name => {
+        const label = document.createElement("label");
+        label.className = "member-card";
 
-    label.innerHTML = `
-        <input type="checkbox" value="${name}" checked>
-        <span class="custom-checkbox"></span>
-        <span class="member-initials">${initials}</span>
-        <span class="member-name">${name}</span>
-    `;
+        const initials = name
+            .split(" ")
+            .map(part => part[0])
+            .join("")
+            .slice(0, 2);
 
-    memberList.appendChild(label);
-});
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = name;
+        checkbox.checked = true;
+
+        const customCheckbox = document.createElement("span");
+        customCheckbox.className = "custom-checkbox";
+
+        const initialsElement = document.createElement("span");
+        initialsElement.className = "member-initials";
+        initialsElement.textContent = initials;
+
+        const nameElement = document.createElement("span");
+        nameElement.className = "member-name";
+        nameElement.textContent = name;
+
+        label.append(
+            checkbox,
+            customCheckbox,
+            initialsElement,
+            nameElement
+        );
+
+        memberList.appendChild(label);
+    });
+}
 
 function getSelectedMembers() {
     return [...memberList.querySelectorAll("input:checked")]
@@ -129,4 +176,5 @@ startButton.addEventListener("click", () => {
     window.location.href = "active-session.html";
 });
 
-updateAttendeeCount();
+// Start loading
+loadMembers();
