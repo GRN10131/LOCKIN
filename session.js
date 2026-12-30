@@ -1,5 +1,6 @@
 
 let members = [];
+let subjects = [];
 
 const memberList = document.getElementById("member-list");
 const attendeeCount = document.getElementById("attendee-count");
@@ -9,50 +10,66 @@ const subjectSelect = document.getElementById("subject");
 const organiserSelect = document.getElementById("organiser");
 const errorMessage = document.getElementById("error-message");
 
-// Load active members from Supabase
-async function loadMembers() {
-    memberList.innerHTML = "<p>Loading group members...</p>";
+// Load members and subjects from Supabase
+async function loadSetupData() {
+    memberList.textContent = "Loading group members...";
     startButton.disabled = true;
 
     try {
-        const { data, error } = await window.lockinSupabase
-            .from("members")
-            .select("display_name")
-            .eq("active", true)
-            .order("display_name");
+        const [memberResult, subjectResult] = await Promise.all([
+            window.lockinSupabase
+                .from("members")
+                .select("id, display_name")
+                .eq("active", true)
+                .order("display_name"),
 
-        if (error) throw error;
+            window.lockinSupabase
+                .from("subjects")
+                .select("id, name")
+                .eq("active", true)
+                .order("sort_order")
+        ]);
 
-        if (!data || data.length === 0) {
-            throw new Error("No active group members were found.");
+        if (memberResult.error) throw memberResult.error;
+        if (subjectResult.error) throw subjectResult.error;
+
+        members = memberResult.data || [];
+        subjects = subjectResult.data || [];
+
+        if (!members.length) {
+            throw new Error("No active members found.");
         }
 
-        members = data.map(member => member.display_name);
+        if (!subjects.length) {
+            throw new Error("No active subjects found.");
+        }
 
         renderMembers();
+        renderSubjects();
         updateAttendeeCount();
 
         startButton.disabled = false;
 
     } catch (error) {
-        console.error("LOCKIN: Could not load members:", error);
+        console.error("LOCKIN: Setup loading failed:", error);
 
-        memberList.innerHTML = "";
+        memberList.textContent =
+            "Could not load group members or subjects.";
+
         errorMessage.textContent =
-            "We couldn't load the group members. Please refresh the page.";
-
+            "There was a problem connecting to the database. Please refresh.";
     }
 }
 
-// Create member selection cards
+// Render members
 function renderMembers() {
     memberList.innerHTML = "";
 
-    members.forEach(name => {
+    members.forEach(member => {
         const label = document.createElement("label");
         label.className = "member-card";
 
-        const initials = name
+        const initials = member.display_name
             .split(" ")
             .map(part => part[0])
             .join("")
@@ -60,7 +77,7 @@ function renderMembers() {
 
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
-        checkbox.value = name;
+        checkbox.value = member.id;
         checkbox.checked = true;
 
         const customCheckbox = document.createElement("span");
@@ -72,7 +89,7 @@ function renderMembers() {
 
         const nameElement = document.createElement("span");
         nameElement.className = "member-name";
-        nameElement.textContent = name;
+        nameElement.textContent = member.display_name;
 
         label.append(
             checkbox,
@@ -85,12 +102,32 @@ function renderMembers() {
     });
 }
 
-function getSelectedMembers() {
-    return [...memberList.querySelectorAll("input:checked")]
-        .map(input => input.value);
+// Render subjects
+function renderSubjects() {
+    subjectSelect.innerHTML =
+        '<option value="">Choose a subject...</option>';
+
+    subjects.forEach(subject => {
+        const option = document.createElement("option");
+        option.value = subject.id;
+        option.textContent = subject.name;
+
+        subjectSelect.appendChild(option);
+    });
 }
 
-// Update organiser choices
+// Get selected member records
+function getSelectedMembers() {
+    const selectedIds = [
+        ...memberList.querySelectorAll("input:checked")
+    ].map(input => input.value);
+
+    return members.filter(member =>
+        selectedIds.includes(member.id)
+    );
+}
+
+// Update organiser dropdown
 function updateOrganiserOptions() {
     const selected = getSelectedMembers();
     const previous = organiserSelect.value;
@@ -98,17 +135,18 @@ function updateOrganiserOptions() {
     organiserSelect.innerHTML =
         '<option value="">Choose the organiser...</option>';
 
-    selected.forEach(name => {
+    selected.forEach(member => {
         const option = document.createElement("option");
-        option.value = name;
-        option.textContent = name;
+        option.value = member.id;
+        option.textContent = member.display_name;
+
         organiserSelect.appendChild(option);
     });
 
-    if (selected.includes(previous)) {
+    if (selected.some(member => member.id === previous)) {
         organiserSelect.value = previous;
     } else if (selected.length === 1) {
-        organiserSelect.value = selected[0];
+        organiserSelect.value = selected[0].id;
     }
 }
 
@@ -139,42 +177,140 @@ selectAllButton.addEventListener("click", () => {
     updateAttendeeCount();
 });
 
-// Start session
-startButton.addEventListener("click", () => {
+// Create a permanent session in Supabase
+async function startSession() {
     const attendees = getSelectedMembers();
-    const subject = subjectSelect.value;
-    const organiser = organiserSelect.value;
+    const subjectId = subjectSelect.value;
+    const organiserId = organiserSelect.value;
 
     errorMessage.textContent = "";
 
-    if (attendees.length === 0) {
+    if (!attendees.length) {
         errorMessage.textContent =
             "Please select at least one attendee.";
         return;
     }
 
-    if (!organiser) {
+    if (!organiserId) {
         errorMessage.textContent =
             "Please choose the session organiser.";
         return;
     }
 
-    if (!subject) {
+    if (!subjectId) {
         errorMessage.textContent =
             "Please choose a subject.";
         return;
     }
 
-    sessionStorage.setItem(
-        "lockinAttendees",
-        JSON.stringify(attendees)
-    );
+    startButton.disabled = true;
+    startButton.textContent = "Creating session...";
 
-    sessionStorage.setItem("lockinSubject", subject);
-    sessionStorage.setItem("lockinOrganiser", organiser);
+    try {
+        // Create the session
+        const { data: session, error: sessionError } =
+            await window.lockinSupabase
+                .from("sessions")
+                .insert({
+                    subject_id: subjectId,
+                    organiser_id: organiserId,
+                    status: "active"
+                })
+                .select("id")
+                .single();
 
-    window.location.href = "active-session.html";
-});
+        if (sessionError) throw sessionError;
 
-// Start loading
-loadMembers();
+        // Record everyone attending
+        const attendanceRecords = attendees.map(member => ({
+            session_id: session.id,
+            member_id: member.id
+        }));
+
+        const { error: attendanceError } =
+            await window.lockinSupabase
+                .from("attendance")
+                .insert(attendanceRecords);
+
+        if (attendanceError) {
+            console.error(
+                "Session created, but attendance failed:",
+                attendanceError
+            );
+
+            throw new Error(
+                "The session was created, but attendance could not be saved. Please tell the developer before trying again."
+            );
+        }
+
+        // Keep the existing active-session page working
+        const organiser = members.find(
+            member => member.id === organiserId
+        );
+
+        const subject = subjects.find(
+            item => item.id === subjectId
+        );
+
+        sessionStorage.setItem(
+            "lockinAttendees",
+            JSON.stringify(
+                attendees.map(member => member.display_name)
+            )
+        );
+
+        sessionStorage.setItem(
+            "lockinAttendeeIds",
+            JSON.stringify(
+                attendees.map(member => member.id)
+            )
+        );
+
+        sessionStorage.setItem(
+            "lockinSubject",
+            subject.name
+        );
+
+        sessionStorage.setItem(
+            "lockinSubjectId",
+            subject.id
+        );
+
+        sessionStorage.setItem(
+            "lockinOrganiser",
+            organiser.display_name
+        );
+
+        sessionStorage.setItem(
+            "lockinOrganiserId",
+            organiser.id
+        );
+
+        sessionStorage.setItem(
+            "lockinSessionId",
+            session.id
+        );
+
+        console.log(
+            "LOCKIN: Session successfully created:",
+            session.id
+        );
+
+        window.location.href = "active-session.html";
+
+    } catch (error) {
+        console.error("LOCKIN: Could not start session:", error);
+
+        errorMessage.textContent =
+            error.message || "Could not create the session.";
+
+        startButton.disabled = false;
+        startButton.innerHTML =
+            'Start session <span>→</span>';
+    }
+}
+
+startButton.addEventListener("click", startSession);
+
+// Load the page
+loadSetupData();
